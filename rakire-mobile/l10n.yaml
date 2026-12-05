@@ -1,0 +1,13 @@
+# Traductions de l'application (outil gen-l10n de Flutter).
+#   flutter gen-l10n     (lancé aussi par flutter pub get / flutter run)
+#
+# Le français est la langue de référence : toute clé naît dans app_fr.arb. Une clé absente
+# de app_mos.arb ou app_dyu.arb s'affiche en français — jamais vide, jamais inventée.
+arb-dir: lib/l10n
+template-arb-file: app_fr.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+synthetic-package: false
+nullable-getter: false
+untranslated-messages-file: build/l10n_manquants.json

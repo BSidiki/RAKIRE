@@ -1,0 +1,48 @@
+# Serveur de diffusion des directs, en LOCAL (R33). Ne précise que ce qui s'écarte des
+# réglages par défaut de MediaMTX.
+#
+# L'hôte pousse en RTMP vers rtmp://<hote>:1935/live/<idDuDirect>?key=<cle> ; les
+# spectateurs lisent http://<hote>:8888/live/<idDuDirect>/index.m3u8.
+#
+# Le secret « rakire-live-local » est FACTICE, comme les identifiants de SeaweedFS : il ne
+# sert qu'en local et doit être identique à app.live.hook-secret dans application-dev.yml.
+# En production, ce fichier est remplacé et le secret vient de l'environnement.
+
+logLevel: info
+
+# Toute publication est soumise au serveur Rakiré, qui vérifie la clé du direct.
+authMethod: http
+authHTTPAddress: http://host.docker.internal:8080/api/live/hooks/auth?secret=rakire-live-local
+# Les directs sont publics : la lecture ne demande rien, ni la page de lecture.
+authHTTPExclude:
+  - action: read
+  - action: playback
+
+# Seuls RTMP (depuis le téléphone) et HLS (vers les spectateurs) servent.
+rtsp: false
+webrtc: false
+srt: false
+moq: false
+api: false
+
+# HLS en fragments MP4 : lu partout (ExoPlayer, AVPlayer), plus léger que MPEG-TS, sans
+# les exigences du Low-Latency HLS. Environ 3 à 6 secondes de retard, acceptable pour un
+# direct avec chat.
+hlsVariant: fmp4
+hlsSegmentDuration: 1s
+hlsSegmentCount: 7
+# Le flux est préparé dès sa publication, pour que le premier spectateur n'attende pas.
+hlsAlwaysRemux: true
+
+paths:
+  # Un chemin par direct : live/<uuid>. Rien d'autre n'est accepté.
+  "~^live/[0-9a-fA-F-]{36}$":
+    source: publisher
+    # Prévient le serveur Rakiré quand l'image arrive et quand elle se perd. Le direct
+    # ne s'arrête pas à la première coupure : voir app.live.signal-grace.
+    runOnAvailable: >-
+      wget -q -O /dev/null --header=X-Live-Secret:rakire-live-local --post-data=
+      http://host.docker.internal:8080/api/live/hooks/available?path=$MTX_PATH
+    runOnUnavailable: >-
+      wget -q -O /dev/null --header=X-Live-Secret:rakire-live-local --post-data=
+      http://host.docker.internal:8080/api/live/hooks/unavailable?path=$MTX_PATH

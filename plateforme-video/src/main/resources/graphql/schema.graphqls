@@ -1,0 +1,82 @@
+# =====================================================================
+# Racine du schéma : scalaires, types communs, authentification.
+# Chaque module complète Query / Mutation / Subscription avec "extend".
+# Conventions :
+#  - Les identifiants sont des ID (UUID ou entiers sérialisés en chaîne).
+#  - Pagination par curseur : (first, after) -> XxxPage { items, nextCursor, hasMore }.
+#    "first" est plafonné côté serveur (50).
+#  - Sauf mention contraire, tout champ exige un utilisateur authentifié.
+#  - Les fichiers binaires (vidéos, avatars, médias) ne passent jamais par GraphQL :
+#    on demande une URL d'upload présignée (UploadTicket), puis on envoie le fichier directement.
+# =====================================================================
+
+"Date et heure ISO-8601 en UTC, ex. 2026-09-22T21:26:18Z"
+scalar DateTime
+
+"Date ISO-8601, ex. 2026-09-22"
+scalar Date
+
+"Entier 64 bits (montants en XOF, grands compteurs)"
+scalar Long
+
+"URL présignée pour envoyer un fichier directement au stockage objet."
+type UploadTicket {
+    uploadUrl: String!
+    "Clé à renvoyer ensuite dans la mutation de création (createVideo, etc.)"
+    objectKey: String!
+    expiresAt: DateTime!
+    "Taille maximale acceptée, en octets"
+    maxSizeBytes: Long!
+}
+
+type OtpRequestResult {
+    expiresInSeconds: Int!
+    "Délai avant de pouvoir redemander un code (anti-abus)"
+    retryAfterSeconds: Int!
+}
+
+type AuthPayload {
+    accessToken: String!
+    refreshToken: String!
+    expiresAt: DateTime!
+    me: Me!
+    isNewUser: Boolean!
+}
+
+"Informations demandées uniquement lors de la première connexion d'un nouveau numéro."
+input RegistrationInput {
+    username: String!
+    displayName: String!
+    birthDate: Date!
+    countryCode: String!
+    cityId: ID
+    language: String = "fr"
+}
+
+type Query {
+    "Utilisateur connecté, ou null si la requête est anonyme."
+    me: Me
+}
+
+type Mutation {
+    "Public. Envoie un code OTP par SMS au numéro (format E.164, ex. +22670000000)."
+    requestOtp(phone: String!): OtpRequestResult!
+
+    """
+    Public. Vérifie le code OTP. Pour un nouveau numéro, "registration" est obligatoire
+    (erreur REGISTRATION_REQUIRED sinon).
+    """
+    verifyOtp(phone: String!, code: String!, registration: RegistrationInput): AuthPayload!
+
+    "Public. Échange un refresh token valide contre une nouvelle paire de jetons."
+    refreshToken(refreshToken: String!): AuthPayload!
+
+    "Révoque le refresh token de l'appareil courant."
+    logout: Boolean!
+}
+
+"Temps réel via WebSocket (graphql-transport-ws), sur /graphql-ws."
+type Subscription {
+    "Nouvelles notifications de l'utilisateur connecté."
+    notificationReceived: Notification!
+}

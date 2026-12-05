@@ -1,0 +1,71 @@
+"Salons rakiré (V12) : deux hôtes, un de chaque côté d'une alliance, et un modérateur."
+enum RakireRoomStatus { PROPOSED ACCEPTED LIVE ENDED DECLINED EXPIRED CANCELLED }
+enum RakireRoomRole { HOST MODERATOR VIEWER }
+
+"""
+Un salon. Il connaît qui propose et qui est invité, jamais de quel côté de l'alliance
+chacun se tient : le côté se choisit en entrant et ne vit que le temps du salon (R46).
+"""
+type RakireRoom {
+    id: ID!
+    alliance: RakireAlliance!
+    proposer: User!
+    invitee: User!
+    "Nul tant qu'aucun modérateur ne l'a pris en charge."
+    moderator: User
+    title: String
+    status: RakireRoomStatus!
+    scheduledAt: DateTime!
+    invitationExpiresAt: DateTime!
+    startedAt: DateTime
+    endedAt: DateTime
+}
+
+type RakireRoomPage {
+    items: [RakireRoom!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+"De quoi entrer dans le salon : l'adresse de LiveKit et un jeton aux droits du rôle."
+type RakireRoomAccess {
+    url: String!
+    token: String!
+    role: RakireRoomRole!
+}
+
+input ProposeRakireRoomInput {
+    inviteeId: ID!
+    allianceId: ID!
+    title: String
+    "Nul pour tout de suite ; au plus 30 jours à l'avance."
+    scheduledAt: DateTime
+}
+
+extend type Query {
+    "Public. Salons en cours puis à venir, par horaire."
+    rakireRooms(first: Int = 20, after: String): RakireRoomPage!
+    "Public."
+    rakireRoom(id: ID!): RakireRoom
+    "Mes salons, comme hôte ou modérateur : invitations, à venir, en cours."
+    myRakireRooms: [RakireRoom!]!
+    "MODERATOR / ADMIN. Salons acceptés qui attendent un modérateur."
+    rakireRoomsNeedingModerator(first: Int = 20): [RakireRoom!]!
+}
+
+extend type Mutation {
+    "Propose un salon ; l'invité reçoit une invitation qu'il peut refuser."
+    proposeRakireRoom(input: ProposeRakireRoomInput!): RakireRoom!
+    acceptRakireRoom(id: ID!): RakireRoom!
+    declineRakireRoom(id: ID!): RakireRoom!
+    "Un hôte renonce, avant l'ouverture."
+    cancelRakireRoom(id: ID!): RakireRoom!
+    "MODERATOR / ADMIN. Prend le salon en charge ; un seul modérateur par salon."
+    claimRakireRoom(id: ID!): RakireRoom!
+    "Le modérateur du salon l'ouvre au public."
+    openRakireRoom(id: ID!): RakireRoom!
+    "MODERATOR / ADMIN. Clôt un salon en cours."
+    closeRakireRoom(id: ID!): RakireRoom!
+    "Un jeton pour entrer : hôtes et modérateur dès les coulisses, les autres une fois ouvert."
+    joinRakireRoom(id: ID!): RakireRoomAccess!
+}

@@ -1,0 +1,68 @@
+enum LiveStatus { SCHEDULED LIVE ENDED TERMINATED }
+enum LiveActivityType { CHAT GIFT VIEWERS ENDED }
+
+type LiveStream {
+    id: ID!
+    host: User!
+    title: String
+    status: LiveStatus!
+    playbackUrl: String
+    rakireDuel: RakireDuel
+    city: City
+    scheduledAt: DateTime
+    startedAt: DateTime
+    endedAt: DateTime
+    viewerCount: Int!
+    peakViewers: Int!
+    giftTotalXof: Long!
+}
+
+type LivePage {
+    items: [LiveStream!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+"Renvoyé une seule fois à l'hôte : la clé de diffusion n'est stockée que hachée."
+type CreateLivePayload {
+    live: LiveStream!
+    ingestUrl: String!
+    streamKey: String!
+}
+
+type LiveChatMessage {
+    id: ID!
+    liveId: ID!
+    author: User!
+    content: String!
+    createdAt: DateTime!
+}
+
+"Événement temps réel d'un live : selon le type, un seul champ est rempli."
+type LiveActivity {
+    type: LiveActivityType!
+    message: LiveChatMessage
+    gift: GiftSend
+    viewerCount: Int
+}
+
+extend type Query {
+    "Public."
+    liveNow(first: Int = 20, after: String): LivePage!
+    "Public."
+    live(id: ID!): LiveStream
+}
+
+extend type Mutation {
+    "Réservé aux comptes avec liveEnabled et à l'âge requis."
+    createLive(title: String, scheduledAt: DateTime, rakireDuelId: ID): CreateLivePayload!
+    endLive(id: ID!): LiveStream!
+    sendLiveMessage(liveId: ID!, content: String!): LiveChatMessage!
+    "Réservé à l'hôte et aux modérateurs."
+    banFromLive(liveId: ID!, userId: ID!): Boolean!
+}
+
+extend type Subscription {
+    "Public. Chat, cadeaux et nombre de spectateurs d'un live."
+    liveActivity(liveId: ID!): LiveActivity!
+}

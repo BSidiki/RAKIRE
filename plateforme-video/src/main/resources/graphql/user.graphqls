@@ -1,0 +1,82 @@
+enum UserRole { USER CREATOR MODERATOR ADMIN }
+enum DmPolicy { MUTUAL FOLLOWERS NOBODY }
+
+type City {
+    id: ID!
+    name: String!
+    countryCode: String!
+}
+
+"Profil public : ne contient jamais le téléphone ni la date de naissance."
+type User {
+    id: ID!
+    username: String!
+    displayName: String!
+    bio: String
+    avatarUrl: String
+    city: City
+    role: UserRole!
+    followerCount: Int!
+    followingCount: Int!
+    liveEnabled: Boolean!
+    isFollowedByMe: Boolean!
+    followsMe: Boolean!
+    "Faux si le profil m'a bloqué ou si sa politique de messages ne me le permet pas"
+    canMessage: Boolean!
+    videos(first: Int = 20, after: String): VideoPage!
+}
+
+"Profil de l'utilisateur connecté, avec ses champs privés."
+type Me {
+    user: User!
+    phone: String!
+    birthDate: Date!
+    language: String!
+    dmPolicy: DmPolicy!
+    dataSaver: Boolean!
+    wallet: Wallet!
+    unreadNotificationCount: Int!
+    notificationPreferences: [NotificationPreference!]!
+}
+
+type UserPage {
+    items: [User!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+input UpdateProfileInput {
+    displayName: String
+    bio: String
+    cityId: ID
+    language: String
+    dmPolicy: DmPolicy
+    dataSaver: Boolean
+    "Clé obtenue via requestAvatarUpload"
+    avatarKey: String
+}
+
+extend type Query {
+    "Public."
+    user(username: String!): User
+    "Public. Villes disponibles pour le profil et les classements."
+    cities(countryCode: String!): [City!]!
+    searchUsers(query: String!, first: Int = 20, after: String): UserPage!
+    followers(userId: ID!, first: Int = 20, after: String): UserPage!
+    following(userId: ID!, first: Int = 20, after: String): UserPage!
+}
+
+extend type Mutation {
+    updateProfile(input: UpdateProfileInput!): Me!
+    """
+    "sizeBytes" est facultatif pour rester compatible avec les clients publies.
+    Fourni, il est impose a l'envoi ; absent, la taille n'est verifiee qu'apres.
+    """
+    requestAvatarUpload(contentType: String!, sizeBytes: Long): UploadTicket!
+    follow(userId: ID!): User!
+    unfollow(userId: ID!): User!
+    blockUser(userId: ID!): Boolean!
+    unblockUser(userId: ID!): Boolean!
+    "Suppression définitive du compte (droit à l'effacement)."
+    deleteMyAccount(otpCode: String!): Boolean!
+}

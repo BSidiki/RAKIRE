@@ -1,0 +1,66 @@
+enum TargetType { VIDEO COMMENT USER SOUND LIVE MESSAGE EVENT DUEL ROOM }
+enum ReportReason { SPAM HARASSMENT HATE NUDITY VIOLENCE SCAM CHILD_SAFETY COPYRIGHT OTHER }
+enum ReportStatus { PENDING REVIEWED_ACTION REVIEWED_NO_ACTION }
+enum ModerationDecision { ALLOW REVIEW BLOCK }
+enum ModerationAction { NO_ACTION HIDE_CONTENT REMOVE_CONTENT SUSPEND_USER BAN_USER TERMINATE_LIVE }
+
+type AutoModeration {
+    provider: String!
+    decision: ModerationDecision!
+    createdAt: DateTime!
+}
+
+"Visible uniquement par les modérateurs."
+type Report {
+    id: ID!
+    targetType: TargetType!
+    targetId: ID!
+    reason: ReportReason!
+    details: String
+    status: ReportStatus!
+    "Nombre total de signalements sur la même cible"
+    reportCount: Int!
+    "Vrai si le signalement vient de l'analyse à la publication, et non d'une personne."
+    automatic: Boolean!
+    autoModeration: [AutoModeration!]!
+    "Ce qui a été signalé. Pour un message privé, ce message seul, jamais la conversation."
+    preview: ReportPreview!
+    createdAt: DateTime!
+    reviewedAt: DateTime
+}
+
+"""
+Aperçu du contenu signalé, pour le modérateur. Vide pour un duel ou un événement, qui
+s'ouvrent dans leurs propres écrans.
+"""
+type ReportPreview {
+    "Faux si le contenu a été supprimé depuis le signalement."
+    exists: Boolean!
+    "Légende, commentaire, message, titre du son ou du direct, biographie du compte."
+    text: String
+    author: User
+    "Photo d'un message, par une URL signée à durée courte."
+    imageUrl: String
+    "La vidéo signalée, lisible même si elle est déjà masquée."
+    video: Video
+    "Statut actuel du contenu (VISIBLE, HIDDEN, PUBLISHED, SUSPENDED…)."
+    status: String
+}
+
+type ReportPage {
+    items: [Report!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+extend type Query {
+    "MODERATOR / ADMIN. File d'attente, les signalements CHILD_SAFETY en premier."
+    reportsQueue(first: Int = 20, after: String): ReportPage!
+}
+
+extend type Mutation {
+    "L'auteur du signalement reste anonyme pour la personne signalée."
+    reportContent(targetType: TargetType!, targetId: ID!, reason: ReportReason!, details: String): Boolean!
+    "MODERATOR / ADMIN."
+    resolveReport(id: ID!, action: ModerationAction!, note: String): Report!
+}

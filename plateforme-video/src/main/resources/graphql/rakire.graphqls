@@ -1,0 +1,136 @@
+# Aucune donnée d'appartenance n'est exposée ni demandée aux utilisateurs :
+# seul le duel, accepté par les deux parties, référence une alliance.
+
+enum DuelStatus { PENDING DECLINED EXPIRED ACTIVE FINISHED CANCELLED }
+
+enum RakireGroupType { ETHNIE PATRONYME LOCALITE }
+enum AllianceEventAction { CREATED ACTIVATED SUSPENDED UPDATED }
+enum SuggestionStatus { PENDING ACCEPTED REJECTED }
+
+type RakireGroup {
+    id: ID!
+    name: String!
+    countryCode: String!
+    "La parenté à plaisanterie ne lie pas que des ethnies."
+    type: RakireGroupType!
+}
+
+type RakireAlliance {
+    id: ID!
+    groupA: RakireGroup!
+    groupB: RakireGroup!
+    description: String
+    "D'où vient l'alliance : sans provenance, ce n'est qu'une affirmation."
+    sources: String
+    "Ce que l'alliance ne couvre pas. À lire avant de publier, pas après un signalement."
+    forbiddenTopics: String
+    active: Boolean!
+    validatedAt: DateTime
+}
+
+"Journal des décisions. MODERATOR / ADMIN."
+type AllianceEvent {
+    id: ID!
+    action: AllianceEventAction!
+    moderator: User
+    reason: String
+    createdAt: DateTime!
+}
+
+"""
+Proposition venue de la communauté. MODERATOR / ADMIN.
+L'auteur n'est jamais exposé hors du comité (voir R43 dans docs/RISQUES.md).
+"""
+type AllianceSuggestion {
+    id: ID!
+    groupAName: String!
+    groupBName: String!
+    description: String
+    sources: String
+    status: SuggestionStatus!
+    reviewNote: String
+    createdAt: DateTime!
+}
+
+type RakireDuel {
+    id: ID!
+    alliance: RakireAlliance!
+    challenger: User!
+    opponent: User!
+    challengeVideo: Video
+    responseVideo: Video
+    status: DuelStatus!
+    expiresAt: DateTime!
+    votingEndsAt: DateTime
+    challengerVotes: Int!
+    opponentVotes: Int!
+    winner: User
+    "Participant pour lequel j'ai voté, si j'ai voté"
+    myVote: User
+    createdAt: DateTime!
+}
+
+type DuelPage {
+    items: [RakireDuel!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+extend type Query {
+    "Public. Alliances reconnues, validées par les modérateurs."
+    rakireAlliances: [RakireAlliance!]!
+    "Public."
+    rakireDuel(id: ID!): RakireDuel
+    "Invitations reçues en attente de réponse."
+    myDuelInvitations: [RakireDuel!]!
+    "Public. Duels en cours de vote."
+    activeDuels(first: Int = 20, after: String): DuelPage!
+    "MODERATOR / ADMIN. Tout le catalogue, alliances inactives comprises, en attente d'abord."
+    allianceCatalog: [RakireAlliance!]!
+    "MODERATOR / ADMIN. Journal des décisions prises sur une alliance."
+    allianceHistory(allianceId: ID!): [AllianceEvent!]!
+    "MODERATOR / ADMIN. Propositions en attente d'examen par le comité."
+    allianceSuggestions(first: Int = 20): [AllianceSuggestion!]!
+}
+
+extend type Mutation {
+    "Lance un défi ; l'adversaire reçoit une invitation qu'il peut refuser."
+    challengeRakire(opponentId: ID!, allianceId: ID!, challengeVideoId: ID!): RakireDuel!
+    acceptRakire(duelId: ID!, responseVideoId: ID!): RakireDuel!
+    declineRakire(duelId: ID!): RakireDuel!
+    "Un seul vote par personne ; les participants ne votent pas."
+    voteRakire(duelId: ID!, forUserId: ID!): RakireDuel!
+
+    """
+    Propose une alliance au comité. La proposition n'est jamais publiée
+    automatiquement : elle entre dans une file examinée par des modérateurs.
+    """
+    proposeRakireAlliance(groupAName: String!, groupBName: String!,
+                          description: String, sources: String): AllianceSuggestion!
+
+    "MODERATOR / ADMIN. Retient ou écarte une proposition. Retenir ne crée rien."
+    reviewAllianceSuggestion(id: ID!, accept: Boolean!, note: String): AllianceSuggestion!
+
+    """
+    MODERATOR / ADMIN. Crée une alliance, toujours INACTIVE.
+    Les sources sont obligatoires : une alliance sans provenance n'est qu'une affirmation.
+    """
+    createRakireAlliance(groupAName: String!, groupAType: RakireGroupType!,
+                         groupBName: String!, groupBType: RakireGroupType!,
+                         countryCode: String, description: String,
+                         sources: String!, forbiddenTopics: String): RakireAlliance!
+
+    "MODERATOR / ADMIN. Active une alliance après validation du comité."
+    activateRakireAlliance(id: ID!, note: String): RakireAlliance!
+
+    """
+    MODERATOR / ADMIN. Suspend une alliance avec effet immédiat : les duels en attente
+    sont annulés, les duels en cours masqués et leur vote fermé. Motif obligatoire.
+    """
+    suspendRakireAlliance(id: ID!, reason: String!): RakireAlliance!
+}
+
+extend type Subscription {
+    "Scores en direct d'un duel."
+    duelScoreUpdated(duelId: ID!): RakireDuel!
+}

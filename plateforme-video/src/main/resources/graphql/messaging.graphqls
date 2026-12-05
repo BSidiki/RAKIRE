@@ -1,0 +1,67 @@
+enum MessageKind { TEXT VIDEO_SHARE IMAGE VOICE }
+
+type Conversation {
+    id: ID!
+    otherUser: User!
+    lastMessage: Message
+    unreadCount: Int!
+    muted: Boolean!
+    lastMessageAt: DateTime
+}
+
+type Message {
+    id: ID!
+    conversationId: ID!
+    sender: User!
+    kind: MessageKind!
+    content: String
+    sharedVideo: Video
+    mediaUrl: String
+    createdAt: DateTime!
+}
+
+type ConversationPage {
+    items: [Conversation!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+type MessagePage {
+    items: [Message!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+input SendMessageInput {
+    recipientId: ID!
+    kind: MessageKind = TEXT
+    content: String
+    sharedVideoId: ID
+    "Clé obtenue via requestMessageMediaUpload (IMAGE, VOICE)"
+    mediaKey: String
+}
+
+extend type Query {
+    conversations(first: Int = 20, after: String): ConversationPage!
+    messages(conversationId: ID!, first: Int = 30, after: String): MessagePage!
+}
+
+extend type Mutation {
+    """
+    Crée la conversation au premier message. Refusé (erreur MESSAGING_NOT_ALLOWED) si
+    un blocage existe, si la politique du destinataire l'interdit ou selon l'âge.
+    """
+    sendMessage(input: SendMessageInput!): Message!
+    markConversationRead(conversationId: ID!): Boolean!
+    muteConversation(conversationId: ID!, muted: Boolean!): Boolean!
+    """
+    "sizeBytes" est facultatif pour rester compatible avec les clients publies.
+    Fourni, il est impose a l'envoi ; absent, la taille n'est verifiee qu'apres.
+    """
+    requestMessageMediaUpload(contentType: String!, sizeBytes: Long): UploadTicket!
+}
+
+extend type Subscription {
+    "Nouveaux messages de l'utilisateur connecté."
+    messageReceived: Message!
+}

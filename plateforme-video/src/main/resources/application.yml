@@ -1,0 +1,375 @@
+spring:
+  application:
+    name: rakire
+  # Charge le .env local s'il existe (secrets de développement, jamais commité).
+  # En production, les mêmes clés viennent des variables d'environnement.
+  config:
+    import: optional:file:./.env[.properties]
+  # Délais des appels HTTP sortants (fournisseur de SMS aujourd'hui). Courts à dessein :
+  # l'envoi a lieu pendant une transaction ouverte, un fournisseur muet ne doit pas
+  # retenir une connexion à la base (R15).
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 10s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Vide en local ; obligatoire en production, ou n'importe qui sur le reseau
+      # du conteneur lit les compteurs et les notifications.
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+      connect-timeout: 2s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/rakire_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:admin}
+  graphql:
+    graphiql:
+      # Interface de test : activée uniquement en local.
+      enabled: ${GRAPHIQL_ENABLED:false}
+    websocket:
+      # Abonnements temps réel (protocole graphql-transport-ws).
+      # Le jeton JWT est transmis dans le message connection_init.
+      path: /graphql-ws
+      # Délai laissé au client pour envoyer connection_init après l'ouverture.
+      connection-init-timeout: 30s
+      # Ping périodique : garde la connexion ouverte à travers les NAT des opérateurs
+      # mobiles, qui coupent vite les connexions inactives.
+      keep-alive: 30s
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Le schéma est géré uniquement par Flyway (db/migration).
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  auth:
+    issuer: rakire
+    # Secrets obligatoires (openssl rand -base64 32) : aucune valeur par défaut,
+    # l'application refuse de démarrer s'ils sont absents.
+    jwt-secret: ${JWT_SECRET}
+    otp-pepper: ${OTP_PEPPER}
+    # Jeton d'accès court, vérifié sans base de données.
+    access-token-ttl: 15m
+    # Jeton de rafraîchissement long, avec rotation à chaque usage.
+    refresh-token-ttl: 30d
+    otp-ttl: 5m
+    otp-max-attempts: 5
+    # Délai avant de pouvoir redemander un code pour le même numéro.
+    otp-resend-delay: 60s
+    otp-max-per-hour: 5
+    # Âge minimum à l'inscription (règle produit non négociable).
+    min-age: 13
+    # En dessous de cet âge, la messagerie privée est limitée aux abonnements mutuels,
+    # quelle que soit la préférence du destinataire.
+    min-messaging-age: 16
+    # Age minimum pour diffuser en direct. Plus eleve que le reste : un direct ne se
+    # rattrape pas, ce qui y est dit est vu avant toute moderation.
+    min-live-age: 18
+    # Age minimum pour depenser de l'argent reel : acheter des pieces, offrir des cadeaux.
+    min-spending-age: 18
+  media:
+    # URL publique du bucket media.
+    #
+    # Le code est identique en developpement et en production : les fichiers valides sont
+    # recopies du bucket prive vers le bucket media, puis servis a cette adresse. Seule la
+    # facon de les servir change :
+    #
+    #   - en local, SeaweedFS autorise la lecture anonyme sur ce seul bucket
+    #     (docker/seaweedfs-s3.json, identite « anonymous » avec Read:rakire-media) ;
+    #   - en production, le bucket R2 est expose par le CDN, et MEDIA_BASE_URL pointe
+    #     sur le domaine du CDN. Les deux autres buckets restent fermes.
+    #
+    # Ne jamais ouvrir la lecture anonyme sur rakire-uploads ni rakire-media-private : le
+    # premier contient du brut que personne n'a verifie, le second des contenus dont
+    # l'acces est justement restreint.
+    base-url: ${MEDIA_BASE_URL:http://localhost:8333/rakire-media}
+    # Chemins des binaires. L'image de production les installe dans le systeme ;
+    # un poste de developpement peut les avoir ailleurs (ex. WinGet sous Windows).
+    ffmpeg-path: ${FFMPEG_PATH:ffmpeg}
+    ffprobe-path: ${FFPROBE_PATH:ffprobe}
+    # Au-dela, le processus est tue : un fichier corrompu peut faire tourner ffmpeg
+    # indefiniment.
+    transcode-timeout: 10m
+    # Videos courtes : borne aussi le cout de transcodage.
+    max-duration: 3m
+    # Debits volontairement bas : le public vise des connexions lentes et cheres,
+    # et la qualite la plus legere doit rester regardable.
+    ladder:
+      Q240:
+        height: 240
+        bitrate-kbps: 400
+      Q480:
+        height: 480
+        bitrate-kbps: 800
+      Q720:
+        height: 720
+        bitrate-kbps: 1500
+
+  storage:
+    # Emulateur SeaweedFS en local ; en production, le point d'acces R2 :
+    #   https://<identifiant-de-compte>.r2.cloudflarestorage.com
+    endpoint: ${S3_ENDPOINT:http://localhost:8333}
+    # R2 attend "auto". Un fournisseur S3 classique attend une vraie region.
+    region: ${S3_REGION:auto}
+    # Cles jamais ecrites ici : application-dev.yml en local (ignore par Git),
+    # variables d'environnement en production.
+    access-key: ${S3_ACCESS_KEY}
+    secret-key: ${S3_SECRET_KEY}
+    # Chemins /bucket/cle : indispensable avec l'emulateur, qui n'a pas de
+    # sous-domaine par bucket. R2 accepte les deux styles.
+    path-style: ${S3_PATH_STYLE:true}
+    # PRIVE : fichiers bruts envoyes par l'application, jamais servis au public.
+    uploads-bucket: ${S3_UPLOADS_BUCKET:rakire-uploads}
+    # PUBLIC via le CDN : uniquement des fichiers traites et valides.
+    media-bucket: ${S3_MEDIA_BUCKET:rakire-media}
+    # PRIVE : versions traitees des videos non publiques. Un bucket R2 est public ou
+    # ne l'est pas : une video privee ne peut donc pas cohabiter avec le CDN.
+    private-media-bucket: ${S3_PRIVATE_MEDIA_BUCKET:rakire-media-private}
+    presign-ttl: 15m
+    # Validite des URL de lecture signees. Courte a dessein : c'est ce qui rend
+    # revocable un lien partage, contrairement a une URL publique du CDN.
+    playback-ttl: 2h
+    # Un fichier brut jamais utilise est supprime au-dela de ce delai.
+    raw-retention: 7d
+    usages:
+      video:
+        # 25 Mo : au-dela, l'envoi ne tient pas dans les 15 minutes de validite
+        # sur un lien mobile. L'application compresse avant d'envoyer.
+        max-size: 25MB
+        content-types:
+          - video/mp4
+          - video/quicktime
+      avatar:
+        max-size: 5MB
+        content-types:
+          - image/jpeg
+          - image/png
+          - image/webp
+      event_cover:
+        # Affiche d'evenement : une seule image, vue en grand dans la liste.
+        max-size: 5MB
+        content-types:
+          - image/jpeg
+          - image/png
+          - image/webp
+      message_media:
+        max-size: 10MB
+        content-types:
+          - image/jpeg
+          - image/png
+          - image/webp
+          - audio/mpeg
+          - audio/mp4
+          - audio/ogg
+
+  transcription:
+    enabled: true
+    # Duree transcrite au maximum par video.
+    max-duration: 3m
+    # Plafond mensuel, toutes videos confondues : garde-fou sur la facture.
+    monthly-minutes: 600
+    max-attempts: 4
+    # Recul double a chaque echec : 5 min, 10, 20, 40.
+    retry-backoff: 5m
+    openai:
+      base-url: https://api.openai.com/v1
+      # Cle jamais ecrite ici : application-dev.yml en local (ignore par Git),
+      # variable d'environnement en production. Absente, le fournisseur est inactif.
+      api-key: ${OPENAI_API_KEY:}
+      # whisper-1 est le seul modele OpenAI a renvoyer du WebVTT horodate.
+      # Les modeles gpt-4o de transcription ne rendent que du texte : utilisables
+      # pour videos.transcript, ils ne produisent aucun sous-titre affichable.
+      model: ${OPENAI_TRANSCRIBE_MODEL:whisper-1}
+      # Langues couvertes. Le moore et le dioula n'ont pas de fournisseur :
+      # ces videos ne sont pas inscrites (phase 2, Omnilingual ASR auto-heberge).
+      languages:
+        - fr
+      timeout: 2m
+
+  feed:
+    # Nombre de videos lues dans l'index avant reclassement. Le bonus « meme ville »
+    # depend du spectateur : il ne peut pas etre indexe, et s'applique en memoire sur
+    # cette tete de liste. Plus large = une video locale peu classee au niveau global a
+    # plus de chances de remonter, mais chaque page coute plus cher.
+    head-size: 200
+    # Anciennete maximale des videos du fil.
+    window: 30d
+    # Delai entre deux recalculs du score. La decroissance divise le score par l'age en
+    # heures puissance 1,5 : quelques minutes ne deplacent rien dans le classement.
+    rescore-interval: 5m
+    # Multiplicateur applique aux videos de la ville du spectateur.
+    city-bonus: 1.5
+    # Prime de fraicheur : points accordes a une video du seul fait d'etre publiee.
+    # Sans elle, une video neuve a tous ses compteurs a zero, donc un score nul, et
+    # n'apparait jamais dans le fil (R27). Exprimee dans l'unite de l'engagement, ou un
+    # like vaut 3 : 10 place une video neuve au rang d'une video a trois likes. Elle
+    # s'efface ensuite au meme rythme que le reste, la decroissance portant sur tout le
+    # numerateur.
+    freshness-bonus: 10
+    # Duree pendant laquelle une video vue reste ecartee du fil. Sans Redis, aucune
+    # memoire n'est tenue et ces deux reglages sont sans effet.
+    seen-retention: 3d
+    # Videos vues retenues par spectateur, les plus recentes : borne la memoire de Redis.
+    max-seen: 2000
+
+  payment:
+    # Delai au-dela duquel un paiement en attente est abandonne et ses places rendues.
+    # Large a dessein : expirer trop tot laisserait un acheteur debite sans billet.
+    pending-ttl: 2h
+    # Secret partage avec l'operateur, verifie sur chaque callback. JAMAIS commite
+    # (regle 4.4) : sans lui, n'importe qui pourrait declarer des paiements reussis.
+    # Absent, l'endpoint de callback refuse tout.
+    callback-secret: ${PAYMENT_CALLBACK_SECRET:}
+
+  payout:
+    # Montant minimum d'un retrait : chaque versement coute des frais, en dessous d'un
+    # seuil le retrait couterait plus qu'il ne rapporte au createur.
+    min-amount-xof: 5000
+    # Age minimum pour retirer : un paiement sortant engage la plateforme.
+    min-age: 18
+
+  ranking:
+    # Poids de l'engagement, lus les uns par rapport aux autres : une vue vaut 1, donc un
+    # like vaut 10 vues et un commentaire 20. Un commentaire coute plus d'effort qu'un
+    # like, qui en coute plus qu'une vue.
+    view-weight: 1
+    like-weight: 10
+    comment-weight: 20
+    # Places retenues par classement : au-dela personne ne regarde, et tout garder ferait
+    # grossir la table a chaque periode.
+    max-entries: 100
+
+  push:
+    # Titre affiche par le systeme en tete de chaque notification.
+    title: ${PUSH_TITLE:Rakiré}
+    # Projet Firebase et compte de service. Exiges seulement avec le profil fcm ; sans
+    # eux l'application demarre et se passe simplement de push.
+    # Le fichier de compte de service n'est JAMAIS commite (regle 4.4).
+    project-id: ${FCM_PROJECT_ID:}
+    credentials-path: ${FCM_CREDENTIALS_PATH:}
+    timeout: 10s
+
+  live:
+    # Serveur de diffusion : MediaMTX (docker compose en local). L'hote pousse en RTMP vers
+    # {ingest-url}/{idDuDirect}?key={cle} ; les spectateurs lisent en HLS.
+    ingest-url: ${LIVE_INGEST_URL:rtmp://localhost:1935/live}
+    playback-base-url: ${LIVE_PLAYBACK_BASE_URL:http://localhost:8888}
+    # Secret partage avec MediaMTX pour ses appels. Vide : tout est refuse (regle 4.4 :
+    # jamais ecrit ici ; application-dev.yml en local, variable d'environnement ailleurs).
+    hook-secret: ${LIVE_HOOK_SECRET:}
+    # Un reseau mobile coupe souvent quelques secondes : le direct survit a une coupure
+    # plus courte que ce delai.
+    signal-grace: 60s
+    # Direct ouvert sans qu'aucune image n'arrive : clos apres ce delai.
+    abandon-after: 5m
+
+  rakire-room:
+    # Salons rakire : LiveKit (docker compose en local). L'application recoit l'adresse et
+    # un jeton signe par ce serveur, aux droits du role (hote, moderateur, spectateur).
+    livekit-url: ${LIVEKIT_URL:ws://localhost:7880}
+    # Cle d'API LiveKit. JAMAIS ecrite ici (regle 4.4) : application-dev.yml en local,
+    # variables d'environnement ailleurs. Absente : les salons ne s'ouvrent pas.
+    livekit-api-key: ${LIVEKIT_API_KEY:}
+    livekit-api-secret: ${LIVEKIT_API_SECRET:}
+    # Delai de reponse de l'invite ; le silence ne vaut jamais accord.
+    invitation-ttl: 48h
+    # Un jeton sert a ENTRER ; la session dure ensuite le temps du salon.
+    join-token-ttl: 15m
+    # Hotes et moderateur entrent en coulisses avant l'horaire, pour regler camera et son.
+    backstage-before: 30m
+
+  graphql:
+    # Bornes des requetes (R5). La complexite est ponderee par la taille des listes
+    # (argument first) : voir GraphQlLimitsConfig.
+    max-depth: 15
+    max-complexity: 5000
+
+  moderation:
+    # Analyse des contenus publics des leur publication (R42), et non plus seulement
+    # apres un signalement. DESACTIVEE par defaut : elle envoie tous les commentaires,
+    # legendes et transcriptions publics a OpenAI, hors du Burkina. A activer en
+    # production apres avis de la CIL (R16), par MODERATION_SCREEN_ON_PUBLISH=true.
+    # L'analyse ne bloque jamais rien : elle place le contenu dans la file (regle 4.6).
+    screen-on-publish: ${MODERATION_SCREEN_ON_PUBLISH:false}
+    # Au-dela, un contenu n'est plus analyse a la publication ; le signalement reste.
+    window: 24h
+    comments-per-pass: 30
+    videos-per-pass: 10
+
+  rakire:
+    # Delai laisse a l'adversaire pour accepter un defi. Passe ce delai l'invitation
+    # expire : l'absence de reponse vaut refus, jamais accord (regle 4.1).
+    invitation-ttl: 48h
+    # Duree du vote, a compter de l'acceptation.
+    voting-duration: 24h
+
+  redis:
+    # Interrupteur unique de tout ce qui depend de Redis. A false, l'application
+    # fonctionne exactement comme avant : compteurs de debit en memoire, notifications
+    # diffusees dans le processus, fil trie a la volee. Utile en developpement, et
+    # surtout comme porte de sortie si Redis tombe en production.
+    #
+    # ATTENTION : a false avec plusieurs instances, le quota de debit est multiplie par
+    # le nombre d'instances et les notifications n'atteignent que les abonnes de
+    # l'instance emettrice (R14, R26). Ne jamais deployer ainsi au-dela d'un replica.
+    enabled: ${REDIS_ENABLED:false}
+    # Prefixe de toutes les cles. Deux environnements qui partagent un serveur Redis
+    # par erreur ne se marchent pas dessus.
+    key-prefix: ${REDIS_KEY_PREFIX:rakire}
+
+  sms:
+    # Destinations autorisées, par préfixe international. Restreindre les pays est la
+    # meilleure protection contre la fraude au SMS surtaxé : un numéro hors de cette
+    # liste est refusé avec le code SMS_COUNTRY_NOT_SUPPORTED, sans envoi.
+    # Burkina Faso uniquement au lancement.
+    allowed-prefixes:
+      - "+226"
+
+  rate-limit:
+    enabled: true
+    # Proxys de confiance (adresses ou CIDR). X-Forwarded-For n'est cru QUE si la requête
+    # vient d'une de ces sources ; sinon l'adresse de la connexion fait foi.
+    # Laisser vide en accès direct : renseigner à tort permettrait à n'importe qui
+    # d'annoncer une adresse différente à chaque requête et de contourner les quotas.
+    # En production derrière un CDN, y mettre les plages du CDN.
+    trusted-proxies: []
+    # Plafond du nombre d'adresses suivies : borne la mémoire face à un balayage IPv6.
+    max-tracked-keys: 100000
+    request-otp-per-ip:
+      limit: 20
+      window: 1h
+    # Plus large que le quota par adresse : chez les opérateurs mobiles, beaucoup
+    # d'abonnés partagent une même adresse publique derrière le NAT.
+    request-otp-per-network:
+      limit: 200
+      window: 1h
+    verify-otp-per-ip:
+      limit: 60
+      window: 1h
+    # Demandes d'URL d'envoi, par utilisateur connecte.
+    upload-per-user:
+      limit: 30
+      window: 1h
+    # Lots de visionnages. recordViews est publique : un visiteur anonyme compte,
+    # ce qui en fait la mutation la plus exposee a la fraude aux vues.
+    record-views-per-ip:
+      limit: 600
+      window: 1h
+    # Dernier rempart sur la facture, toutes destinations confondues.
+    sms-budget:
+      limit: 500
+      window: 1h
+      alert-at: 0.8

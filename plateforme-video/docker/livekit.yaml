@@ -1,0 +1,30 @@
+# Serveur de conférence des salons rakiré, en LOCAL (LiveKit, Apache 2.0).
+#
+# Deux hôtes et un modérateur s'y parlent en temps réel ; les spectateurs y reçoivent
+# vidéo et son. Les jetons d'accès sont signés par le serveur Rakiré avec la clé
+# ci-dessous (app.rakire-room.* dans application-dev.yml).
+#
+# La clé est FACTICE, comme les identifiants de SeaweedFS et le secret de MediaMTX : elle
+# ne sert qu'en local. En production, ce fichier est remplacé et la clé vient de
+# l'environnement.
+
+port: 7880
+
+rtc:
+  # Les téléphones branchés en USB passent par les tunnels adb (localhost), qui ne
+  # transportent que TCP : LiveKit annonce donc 127.0.0.1 et accepte le média en TCP.
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50060
+  use_external_ip: false
+  node_ip: 127.0.0.1
+
+keys:
+  rakire-local: rakire-livekit-local-secret-factice-0001
+
+room:
+  # Un salon vide se ferme de lui-même après 5 minutes.
+  empty_timeout: 300
+
+logging:
+  level: info

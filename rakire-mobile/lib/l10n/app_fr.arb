@@ -1,0 +1,2271 @@
+{
+  "@@locale": "fr",
+  "commonContinue": "Continuer",
+  "commonRetry": "Réessayer",
+  "commonSave": "Enregistrer",
+  "commonConfirm": "Confirmer",
+  "commonBack": "Retour",
+  "@commonBack": {
+    "description": "Bouton qui ferme une fenêtre sans rien faire"
+  },
+  "appServerUnreachable": "Impossible de joindre le serveur.",
+  "phoneTagline": "Le divertissement d'ici, par ceux d'ici.",
+  "@phoneTagline": {
+    "description": "Slogan sous le logo"
+  },
+  "phoneLabel": "Votre numéro de téléphone",
+  "phoneIncomplete": "Entrez un numéro de téléphone complet.",
+  "phoneSendCode": "Recevoir un code",
+  "phoneNotice": "Vous devez avoir au moins 13 ans. Un SMS vous sera envoyé.",
+  "otpTitle": "Votre code",
+  "otpSentTo": "Envoyé au {telephone}",
+  "@otpSentTo": {
+    "placeholders": {
+      "telephone": {
+        "type": "String",
+        "example": "+22670000000"
+      }
+    }
+  },
+  "otpMissing": "Entrez le code reçu par SMS.",
+  "otpResendIn": "Renvoyer un code dans {secondes} s",
+  "@otpResendIn": {
+    "description": "Compte à rebours ; « s » = secondes",
+    "placeholders": {
+      "secondes": {
+        "type": "int"
+      }
+    }
+  },
+  "otpResend": "Renvoyer un code",
+  "registrationTitle": "Créer votre compte",
+  "registrationUsername": "Nom d'utilisateur",
+  "registrationUsernameHint": "ex. awa.ouedraogo",
+  "@registrationUsernameHint": {
+    "description": "Exemple ; garder les minuscules sans accent"
+  },
+  "registrationDisplayName": "Nom affiché",
+  "registrationDisplayNameHint": "ex. Awa",
+  "registrationBirthDate": "Date de naissance",
+  "registrationBirthDateHelp": "Votre date de naissance",
+  "@registrationBirthDateHelp": {
+    "description": "Titre du calendrier"
+  },
+  "registrationChooseDate": "Choisir une date",
+  "registrationAge": "{age} ans",
+  "@registrationAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "registrationBirthDatePrivate": "Elle reste privée : elle ne s'affiche jamais sur votre profil.",
+  "registrationSubmit": "Créer mon compte",
+  "registrationUsernameInvalid": "Nom d'utilisateur : 3 à 30 caractères, en minuscules, chiffres, point ou tiret bas.",
+  "registrationDisplayNameInvalid": "Le nom affiché doit faire entre 1 et 60 caractères.",
+  "registrationBirthDateMissing": "Indiquez votre date de naissance.",
+  "registrationTooYoung": "Vous devez avoir au moins {age} ans pour créer un compte.",
+  "@registrationTooYoung": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "tabHome": "Accueil",
+  "@tabHome": {
+    "description": "Onglet de la barre du bas"
+  },
+  "tabRakire": "Rakiré",
+  "@tabRakire": {
+    "description": "Onglet de la barre du bas ; nom de l'application, ne pas traduire"
+  },
+  "tabAlerts": "Alertes",
+  "@tabAlerts": {
+    "description": "Onglet de la barre du bas"
+  },
+  "tabAlertsUnread": "{count, plural, =1{Alertes, 1 non lue} other{Alertes, {count} non lues}}",
+  "@tabAlertsUnread": {
+    "description": "Lu par le lecteur d'écran",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabProfile": "Profil",
+  "@tabProfile": {
+    "description": "Onglet de la barre du bas"
+  },
+  "tabCreate": "Créer une vidéo",
+  "@tabCreate": {
+    "description": "Lu par le lecteur d'écran sur le bouton +"
+  },
+  "offlineInvitation": "Regardez des vidéos même sans connexion : Rakiré peut en télécharger quelques-unes en Wi-Fi.",
+  "offlineInvitationAction": "Choisir",
+  "settingsLanguage": "Langue de l'application",
+  "settingsLanguageHelp": "Les textes pas encore traduits restent en français.",
+  "errorFallback": "Une erreur est survenue. Réessayez dans un instant.",
+  "errorNetwork": "Pas de connexion. Vérifiez votre réseau.",
+  "@errorNetwork": {
+    "description": "Code serveur NETWORK"
+  },
+  "errorUploadFailed": "L'envoi a échoué. Réessayez.",
+  "@errorUploadFailed": {
+    "description": "Code serveur UPLOAD_FAILED"
+  },
+  "errorUploadExpired": "L'envoi a pris trop de temps. Recommencez.",
+  "@errorUploadExpired": {
+    "description": "Code serveur UPLOAD_EXPIRED"
+  },
+  "errorUploadCancelled": "Préparation annulée.",
+  "@errorUploadCancelled": {
+    "description": "Code serveur UPLOAD_CANCELLED"
+  },
+  "errorUploadUnreachable": "L'envoi n'a pas pu aboutir. Réessayez dans un instant.",
+  "@errorUploadUnreachable": {
+    "description": "Code serveur UPLOAD_UNREACHABLE"
+  },
+  "errorCompressionFailed": "Impossible de préparer cette vidéo. Essayez une séquence plus courte.",
+  "@errorCompressionFailed": {
+    "description": "Code serveur COMPRESSION_FAILED"
+  },
+  "errorValidation": "Certaines informations sont incorrectes.",
+  "@errorValidation": {
+    "description": "Code serveur VALIDATION"
+  },
+  "errorNotFound": "Ce contenu n'existe plus.",
+  "@errorNotFound": {
+    "description": "Code serveur NOT_FOUND"
+  },
+  "errorTooManyRequests": "Trop de tentatives. Patientez un moment.",
+  "@errorTooManyRequests": {
+    "description": "Code serveur TOO_MANY_REQUESTS"
+  },
+  "errorInvalidCursor": "La liste a changé. Rafraîchissez la page.",
+  "@errorInvalidCursor": {
+    "description": "Code serveur INVALID_CURSOR"
+  },
+  "errorUserBlocked": "Action impossible avec ce compte.",
+  "@errorUserBlocked": {
+    "description": "Code serveur USER_BLOCKED"
+  },
+  "errorSelfAction": "Vous ne pouvez pas faire cela sur votre propre contenu.",
+  "@errorSelfAction": {
+    "description": "Code serveur SELF_ACTION"
+  },
+  "errorInsufficientCoins": "Vous n'avez pas assez de pièces.",
+  "@errorInsufficientCoins": {
+    "description": "Code serveur INSUFFICIENT_COINS"
+  },
+  "errorInsufficientEarnings": "Votre solde de gains est insuffisant.",
+  "@errorInsufficientEarnings": {
+    "description": "Code serveur INSUFFICIENT_EARNINGS"
+  },
+  "errorSoldOut": "Il n'y a plus de places.",
+  "@errorSoldOut": {
+    "description": "Code serveur SOLD_OUT"
+  },
+  "errorDuelAlreadyPending": "Vous avez déjà un défi en attente auprès de cette personne.",
+  "@errorDuelAlreadyPending": {
+    "description": "Code serveur DUEL_ALREADY_PENDING"
+  },
+  "errorDuelInvitationClosed": "Cette invitation n'est plus valable.",
+  "@errorDuelInvitationClosed": {
+    "description": "Code serveur DUEL_INVITATION_CLOSED"
+  },
+  "errorDuelVotingClosed": "Le vote de ce duel est terminé.",
+  "@errorDuelVotingClosed": {
+    "description": "Code serveur DUEL_VOTING_CLOSED"
+  },
+  "errorAlreadyVoted": "Vous avez déjà voté pour ce duel.",
+  "@errorAlreadyVoted": {
+    "description": "Code serveur ALREADY_VOTED"
+  },
+  "errorServiceUnavailable": "Service momentanément indisponible.",
+  "@errorServiceUnavailable": {
+    "description": "Code serveur SERVICE_UNAVAILABLE"
+  },
+  "errorMessagingNotAllowed": "Vous ne pouvez pas envoyer de message à ce compte.",
+  "@errorMessagingNotAllowed": {
+    "description": "Code serveur MESSAGING_NOT_ALLOWED"
+  },
+  "errorUploadTypeNotAllowed": "Ce format de fichier n'est pas accepté.",
+  "@errorUploadTypeNotAllowed": {
+    "description": "Code serveur UPLOAD_TYPE_NOT_ALLOWED"
+  },
+  "errorUploadTooLarge": "Ce fichier est trop volumineux.",
+  "@errorUploadTooLarge": {
+    "description": "Code serveur UPLOAD_TOO_LARGE"
+  },
+  "errorObjectNotFound": "Le fichier envoyé est introuvable. Recommencez l'envoi.",
+  "@errorObjectNotFound": {
+    "description": "Code serveur OBJECT_NOT_FOUND"
+  },
+  "errorInvalidMedia": "Ce fichier n'est pas une vidéo valide.",
+  "@errorInvalidMedia": {
+    "description": "Code serveur INVALID_MEDIA"
+  },
+  "errorTranscodingFailed": "La vidéo n'a pas pu être préparée.",
+  "@errorTranscodingFailed": {
+    "description": "Code serveur TRANSCODING_FAILED"
+  },
+  "errorTranscriptionFailed": "Les sous-titres n'ont pas pu être générés.",
+  "@errorTranscriptionFailed": {
+    "description": "Code serveur TRANSCRIPTION_FAILED"
+  },
+  "errorSubscriptionFailed": "La connexion temps réel a échoué.",
+  "@errorSubscriptionFailed": {
+    "description": "Code serveur SUBSCRIPTION_FAILED"
+  },
+  "errorUnauthenticated": "Veuillez vous reconnecter.",
+  "@errorUnauthenticated": {
+    "description": "Code serveur UNAUTHENTICATED"
+  },
+  "errorForbidden": "Vous n'avez pas accès à cette action.",
+  "@errorForbidden": {
+    "description": "Code serveur FORBIDDEN"
+  },
+  "errorInvalidPhone": "Ce numéro de téléphone n'est pas valide.",
+  "@errorInvalidPhone": {
+    "description": "Code serveur INVALID_PHONE"
+  },
+  "errorSmsCountryNotSupported": "Les SMS ne sont pas encore disponibles dans ce pays.",
+  "@errorSmsCountryNotSupported": {
+    "description": "Code serveur SMS_COUNTRY_NOT_SUPPORTED"
+  },
+  "errorSmsBudgetExhausted": "Envoi de SMS indisponible pour le moment.",
+  "@errorSmsBudgetExhausted": {
+    "description": "Code serveur SMS_BUDGET_EXHAUSTED"
+  },
+  "errorSmsSendFailed": "Le SMS n'a pas pu être envoyé. Réessayez.",
+  "@errorSmsSendFailed": {
+    "description": "Code serveur SMS_SEND_FAILED"
+  },
+  "errorOtpInvalid": "Ce code est incorrect.",
+  "@errorOtpInvalid": {
+    "description": "Code serveur OTP_INVALID"
+  },
+  "errorOtpExpired": "Ce code a expiré. Demandez-en un nouveau.",
+  "@errorOtpExpired": {
+    "description": "Code serveur OTP_EXPIRED"
+  },
+  "errorOtpTooManyAttempts": "Trop d'essais. Demandez un nouveau code.",
+  "@errorOtpTooManyAttempts": {
+    "description": "Code serveur OTP_TOO_MANY_ATTEMPTS"
+  },
+  "errorRegistrationRequired": "Première connexion : complétez votre profil.",
+  "@errorRegistrationRequired": {
+    "description": "Code serveur REGISTRATION_REQUIRED"
+  },
+  "errorInvalidRegistration": "Les informations du profil sont incomplètes.",
+  "@errorInvalidRegistration": {
+    "description": "Code serveur INVALID_REGISTRATION"
+  },
+  "errorUsernameTaken": "Ce nom d'utilisateur est déjà pris.",
+  "@errorUsernameTaken": {
+    "description": "Code serveur USERNAME_TAKEN"
+  },
+  "errorUnderage": "Vous devez avoir au moins 13 ans pour vous inscrire.",
+  "@errorUnderage": {
+    "description": "Code serveur UNDERAGE"
+  },
+  "errorAccountDisabled": "Ce compte est suspendu.",
+  "@errorAccountDisabled": {
+    "description": "Code serveur ACCOUNT_DISABLED"
+  },
+  "errorInvalidRefreshToken": "Votre session a expiré. Reconnectez-vous.",
+  "@errorInvalidRefreshToken": {
+    "description": "Code serveur INVALID_REFRESH_TOKEN"
+  },
+  "timeJustNow": "à l'instant",
+  "@timeJustNow": {
+    "description": "Âge d'un commentaire de moins d'une minute"
+  },
+  "timeMinutes": "{n} min",
+  "@timeMinutes": {
+    "description": "Âge court, en minutes",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "{n} h",
+  "@timeHours": {
+    "description": "Âge court, en heures",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "{n} j",
+  "@timeDays": {
+    "description": "Âge court, en jours",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "countdownDays": "{jours} j {reste}",
+  "@countdownDays": {
+    "description": "Compte à rebours de plus d'un jour ; {reste} vaut « 03:12 »",
+    "placeholders": {
+      "jours": {
+        "type": "int"
+      },
+      "reste": {
+        "type": "String"
+      }
+    }
+  },
+  "dateWeekdaysShort": "lun.|mar.|mer.|jeu.|ven.|sam.|dim.",
+  "@dateWeekdaysShort": {
+    "description": "Les 7 jours abrégés, du lundi au dimanche, séparés par |"
+  },
+  "dateMonthsShort": "janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc.",
+  "@dateMonthsShort": {
+    "description": "Les 12 mois abrégés, de janvier à décembre, séparés par |"
+  },
+  "priceFree": "Gratuit",
+  "@priceFree": {
+    "description": "Prix d'un billet à 0 F CFA"
+  },
+  "commonRefresh": "Actualiser",
+  "commonCancel": "Annuler",
+  "commonDelete": "Supprimer",
+  "commonReport": "Signaler",
+  "commonLoading": "Chargement…",
+  "feedEvents": "Événements",
+  "@feedEvents": {
+    "description": "Bouton en haut du fil"
+  },
+  "feedSearch": "Rechercher",
+  "@feedSearch": {
+    "description": "Bouton en haut du fil"
+  },
+  "feedOfflineVideos": "Vidéos hors-ligne",
+  "@feedOfflineVideos": {
+    "description": "Bouton en haut du fil, sans connexion"
+  },
+  "feedSeeMyVideos": "Voir mes vidéos",
+  "feedForYouEmptyTitle": "Pas encore de vidéos d'autres créateurs",
+  "feedForYouEmptyDetail": "Ce fil sert à découvrir les autres : vos propres vidéos n'y apparaissent pas. Elles sont en ligne, sur votre profil.",
+  "feedFollowingEmptyTitle": "Vous ne suivez encore personne",
+  "feedFollowingEmptyDetail": "Abonnez-vous à des créateurs depuis leur profil : leurs nouvelles vidéos apparaîtront ici.",
+  "feedForYou": "Pour toi",
+  "@feedForYou": {
+    "description": "Onglet du fil : vidéos recommandées"
+  },
+  "feedFollowing": "Abonnements",
+  "@feedFollowing": {
+    "description": "Onglet du fil : comptes suivis"
+  },
+  "feedShareMessage": "Regarde cette vidéo de @{auteur} sur Rakiré : {lien}",
+  "@feedShareMessage": {
+    "description": "Message envoyé sur WhatsApp à un ami",
+    "placeholders": {
+      "auteur": {
+        "type": "String"
+      },
+      "lien": {
+        "type": "String"
+      }
+    }
+  },
+  "feedWatchOffline": "{count, plural, =1{Regarder ma vidéo hors-ligne} other{Regarder mes {count} vidéos hors-ligne}}",
+  "@feedWatchOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hashtagEmpty": "Aucune vidéo publique avec #{tag} pour l'instant.",
+  "@hashtagEmpty": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "gridVideoBy": "Vidéo de @{auteur}",
+  "@gridVideoBy": {
+    "description": "Lu par le lecteur d'écran sur une miniature",
+    "placeholders": {
+      "auteur": {
+        "type": "String"
+      }
+    }
+  },
+  "gridNoMoreVideos": "Plus aucune vidéo ici.",
+  "videoNotReady": "Cette vidéo n'est pas encore prête.",
+  "videoPlaybackFailed": "Lecture impossible. Vérifiez votre connexion.",
+  "videoQualityAuto": "Auto",
+  "@videoQualityAuto": {
+    "description": "Badge de qualité vidéo : choisie automatiquement"
+  },
+  "videoQualityEco": "Éco · {qualite}",
+  "@videoQualityEco": {
+    "description": "Badge de qualité vidéo imposée ; {qualite} vaut « 240p »",
+    "placeholders": {
+      "qualite": {
+        "type": "String"
+      }
+    }
+  },
+  "videoLike": "J'aime",
+  "@videoLike": {
+    "description": "Lu par le lecteur d'écran"
+  },
+  "videoUnlike": "Je n'aime plus",
+  "@videoUnlike": {
+    "description": "Lu par le lecteur d'écran"
+  },
+  "videoComments": "Commentaires",
+  "videoShareWhatsApp": "Partager sur WhatsApp",
+  "videoChallenge": "Défier",
+  "@videoChallenge": {
+    "description": "Bouton sous une vidéo : lancer un duel rakiré"
+  },
+  "videoChallengeHint": "Lancer un duel rakiré",
+  "@videoChallengeHint": {
+    "description": "Lu par le lecteur d'écran"
+  },
+  "videoMore": "Plus",
+  "@videoMore": {
+    "description": "Bouton « ⋯ » : autres actions"
+  },
+  "videoSendToFriend": "Envoyer à un ami",
+  "videoReport": "Signaler cette vidéo",
+  "videoFollow": "S'abonner à {username}",
+  "@videoFollow": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsEmpty": "Aucun commentaire. Soyez le premier !",
+  "commentsShowReplies": "Voir les réponses",
+  "commentsNoReplies": "Aucune réponse",
+  "commentsReply": "Répondre",
+  "commentsDeleteConfirm": "Supprimer ce commentaire ?",
+  "commentsReplyingTo": "Réponse à @{username}",
+  "@commentsReplyingTo": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsHint": "Ajouter un commentaire…",
+  "commentsTooLong": "Un commentaire ne peut pas dépasser {max} caractères.",
+  "@commentsTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "durationSeconds": "{s} s",
+  "@durationSeconds": {
+    "description": "Durée courte en secondes",
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{m} min",
+  "@durationMinutes": {
+    "description": "Durée en minutes",
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutesSeconds": "{m} min {s}",
+  "@durationMinutesSeconds": {
+    "description": "Durée : « 2 min 05 »",
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectionTooLong": "Cette vidéo dépasse {duree}. Raccourcissez-la, puis publiez-la de nouveau.",
+  "@rejectionTooLong": {
+    "placeholders": {
+      "duree": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectionNoVideoStream": "Ce fichier ne contient pas d'image vidéo.",
+  "rejectionUnreadable": "Ce fichier vidéo est illisible. Essayez de l'exporter de nouveau.",
+  "rejectionProcessingFailed": "La préparation de la vidéo a échoué. Réessayez de la publier.",
+  "rejectionUnknown": "Cette vidéo n'a pas pu être publiée.",
+  "publishTooLong": "Cette vidéo dure {duree}, le maximum est de {max}. Raccourcissez-la avant de la publier.",
+  "@publishTooLong": {
+    "placeholders": {
+      "duree": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "publishTitle": "Publier",
+  "@publishTitle": {
+    "description": "Titre de l'écran et bouton final"
+  },
+  "publishOnline": "Votre vidéo est en ligne",
+  "publishOnlineDetail": "Elle apparaît maintenant dans les fils.",
+  "publishRejected": "Votre vidéo n'a pas été publiée",
+  "publishProcessing": "Votre vidéo est en préparation",
+  "publishProcessingDetail": "Cela prend quelques minutes. Vous la retrouverez sur votre profil ; si elle ne peut pas être publiée, la raison y sera indiquée.",
+  "publishPickHint": "Filmez ou choisissez une vidéo de {duree} au plus.",
+  "@publishPickHint": {
+    "placeholders": {
+      "duree": {
+        "type": "String"
+      }
+    }
+  },
+  "publishFilm": "Filmer",
+  "publishGallery": "Choisir dans la galerie",
+  "publishSize": "{taille} Mo sur {max} Mo autorisés",
+  "@publishSize": {
+    "description": "Taille du fichier choisi",
+    "placeholders": {
+      "taille": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishChange": "Changer",
+  "@publishChange": {
+    "description": "Choisir une autre vidéo"
+  },
+  "publishWillCompress": "Cette vidéo dépasse {max} Mo : elle sera allégée avant l'envoi, ce qui prend un moment.",
+  "@publishWillCompress": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishCaption": "Légende",
+  "publishCaptionHint": "Dites un mot sur votre vidéo… #burkina",
+  "publishMobileDataAtMost": "Vous êtes en données mobiles : l'envoi consommera au plus {max} Mo de votre forfait.",
+  "@publishMobileDataAtMost": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "publishMobileData": "Vous êtes en données mobiles : l'envoi consommera {taille} Mo de votre forfait.",
+  "@publishMobileData": {
+    "placeholders": {
+      "taille": {
+        "type": "String"
+      }
+    }
+  },
+  "publishCompressing": "Préparation de la vidéo… Gardez l'application ouverte.",
+  "publishSending": "Envoi en cours… {pourcent} %",
+  "@publishSending": {
+    "placeholders": {
+      "pourcent": {
+        "type": "int"
+      }
+    }
+  },
+  "publishSaving": "Enregistrement…",
+  "publishProcessingLeave": "Votre vidéo est en préparation. Vous pouvez quitter cet écran : elle sera publiée toute seule.",
+  "publishDone": "Terminer",
+  "profileModeration": "Modération",
+  "profileTopCreators": "Top créateurs",
+  "profileSettings": "Réglages",
+  "profileNotFound": "Ce compte n'existe pas ou n'est plus disponible.",
+  "profileUnavailable": "Profil indisponible.",
+  "profileNoVideosMine": "Vous n'avez pas encore publié de vidéo.",
+  "profileNoVideos": "Aucune vidéo à afficher.",
+  "profileFollowers": "{count, plural, one{abonné} other{abonnés}}",
+  "@profileFollowers": {
+    "description": "Sous le nombre d'abonnés",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileFollowing": "{count, plural, one{abonnement} other{abonnements}}",
+  "@profileFollowing": {
+    "description": "Sous le nombre de comptes suivis",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileMessage": "Message",
+  "@profileMessage": {
+    "description": "Bouton : écrire à ce compte"
+  },
+  "profileMessagesUnavailable": "Messages non disponibles avec ce compte",
+  "profileFollowed": "Abonné",
+  "@profileFollowed": {
+    "description": "Bouton : on suit déjà ce compte"
+  },
+  "profileFollowBack": "S'abonner aussi",
+  "@profileFollowBack": {
+    "description": "Ce compte nous suit déjà"
+  },
+  "profileFollow": "S'abonner",
+  "profileBlock": "Bloquer ce compte",
+  "profileUnblock": "Débloquer",
+  "profileReport": "Signaler ce compte",
+  "profileBlockConfirm": "Bloquer ce compte ?",
+  "profileBlockDetail": "Vous ne verrez plus ses vidéos et il ne verra plus les vôtres. Vos abonnements mutuels seront supprimés.",
+  "profileBlockAction": "Bloquer",
+  "profileVideoRejected": "Refusée",
+  "@profileVideoRejected": {
+    "description": "Étiquette sur une miniature"
+  },
+  "profileVideoProcessing": "En préparation",
+  "@profileVideoProcessing": {
+    "description": "Étiquette sur une miniature"
+  },
+  "profileVideoNotPublished": "Cette vidéo n'a pas été publiée",
+  "commonUnderstood": "Compris",
+  "profileVideoProcessingSnack": "Cette vidéo est en préparation. Elle sera lisible dans quelques minutes.",
+  "settingsChangePhoto": "Changer la photo",
+  "settingsBio": "Biographie",
+  "settingsCity": "Ville",
+  "settingsChooseCity": "Choisir une ville",
+  "settingsDataSaver": "Mode économie de données",
+  "settingsDataSaverDetail": "Les vidéos sont lues dans la qualité la plus légère, même en Wi-Fi.",
+  "settingsWhoCanMessage": "Qui peut m'écrire",
+  "settingsDmMutual": "Abonnés mutuels",
+  "settingsDmFollowers": "Mes abonnés",
+  "settingsDmNobody": "Personne",
+  "settingsLogout": "Se déconnecter",
+  "settingsPrivacy": "Votre numéro de téléphone ({telephone}) et votre date de naissance restent privés : ils n'apparaissent jamais sur votre profil public.",
+  "@settingsPrivacy": {
+    "placeholders": {
+      "telephone": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDisabled": "Désactivé",
+  "@offlineDisabled": {
+    "description": "Espace réservé aux vidéos hors-ligne : aucun"
+  },
+  "offlineUpdatedJustNow": "mis à jour à l'instant",
+  "offlineUpdatedOn": "mis à jour le {date}",
+  "@offlineUpdatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineUpdatedAgo": "mis à jour il y a {age}",
+  "@offlineUpdatedAgo": {
+    "description": "{age} vaut « 3 h », « 2 j »",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "offlinePreparing": "Préparation du lot…",
+  "offlineDownloading": "Téléchargement : {faites} / {total}",
+  "@offlineDownloading": {
+    "placeholders": {
+      "faites": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineVideoCount": "{count, plural, one{{count} vidéo} other{{count} vidéos}}",
+  "@offlineVideoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineWaitingWifi": "En attente du Wi-Fi.",
+  "offlineNothingYet": "Aucune vidéo pour l'instant.",
+  "offlineNothingDownloaded": "Rien n'est téléchargé.",
+  "offlineSettingsDetail": "Téléchargées en Wi-Fi uniquement, jamais sur vos données mobiles, pour regarder sans connexion.",
+  "offlineBudget": "Espace réservé",
+  "offlineWatch": "Regarder",
+  "offlineUpdate": "Mettre à jour",
+  "offlineClear": "Vider",
+  "offlineTitle": "Hors-ligne",
+  "offlineEmpty": "Aucune vidéo préchargée. Activez « Vidéos hors-ligne » dans vos réglages : elles se téléchargent en Wi-Fi.",
+  "offlineUnplayable": "Cette vidéo ne peut pas être lue.",
+  "duelNoEligibleVideo": "Aucune de vos vidéos ne peut entrer dans un duel. Publiez d'abord une vidéo publique : un duel se regarde et se vote en public.",
+  "duelVideoNumber": "Vidéo {number}",
+  "@duelVideoNumber": {
+    "description": "Lu par le lecteur d'écran pour une vidéo sans légende, dans le choix de la vidéo d'un duel",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "duelHiddenVideos": "{count, plural, =1{1 vidéo privée ou en préparation n'est pas proposée.} other{{count} vidéos privées ou en préparation ne sont pas proposées.}}",
+  "@duelHiddenVideos": {
+    "description": "Vidéos écartées du choix d'une vidéo de duel (privées ou pas encore publiées)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duelMyChallengeVideo": "Ma vidéo de défi",
+  "@duelMyChallengeVideo": {
+    "description": "Titre du choix de la vidéo envoyée avec un défi"
+  },
+  "duelChallengeSent": "Défi envoyé à @{username}.",
+  "@duelChallengeSent": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelChallengeTitle": "Défier @{username}",
+  "@duelChallengeTitle": {
+    "description": "Titre de la feuille de défi",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAlliance": "Alliance",
+  "@duelAlliance": {
+    "description": "Intitulé de section : choix de l'alliance du duel"
+  },
+  "duelOffLimits": "Hors jeu : {topics}",
+  "@duelOffLimits": {
+    "description": "Sujets interdits par l'alliance, à lire avant de défier",
+    "placeholders": {
+      "topics": {
+        "type": "String"
+      }
+    }
+  },
+  "duelMyVideo": "Ma vidéo",
+  "@duelMyVideo": {
+    "description": "Intitulé de section : choix de sa vidéo"
+  },
+  "duelPickMyVideo": "Choisir une de mes vidéos",
+  "@duelPickMyVideo": {
+    "description": "Bouton"
+  },
+  "duelVideoChosen": "Vidéo choisie",
+  "@duelVideoChosen": {
+    "description": "Bouton, une fois une vidéo sans légende choisie"
+  },
+  "duelInvitationNotice": "@{username} recevra une invitation et restera libre de la refuser. Sans réponse sous 48 h, elle expire.",
+  "@duelInvitationNotice": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSendChallenge": "Envoyer le défi",
+  "@duelSendChallenge": {
+    "description": "Bouton"
+  },
+  "duelComingSoon": "Les duels arrivent bientôt",
+  "@duelComingSoon": {
+    "description": "Titre affiché tant qu'aucune alliance n'est validée"
+  },
+  "duelComingSoonDetail": "Un duel rakiré se joue au nom d'une alliance reconnue. Leur liste est en cours de validation par un comité de modérateurs locaux, qui connaissent les codes. Les duels ouvriront dès qu'elle sera publiée.",
+  "duelMyResponseVideo": "Ma vidéo de réponse",
+  "@duelMyResponseVideo": {
+    "description": "Titre du choix de la vidéo qui relève un défi"
+  },
+  "duelAccepted": "Défi relevé : le vote est ouvert.",
+  "duelDeclineTitle": "Refuser ce défi ?",
+  "@duelDeclineTitle": {
+    "description": "Titre de la boîte de confirmation"
+  },
+  "duelDeclineDetail": "Vous ne pourrez pas revenir sur ce refus, qui n'a pas à être justifié.",
+  "duelDecline": "Refuser",
+  "@duelDecline": {
+    "description": "Bouton : refuser un défi"
+  },
+  "duelAccept": "Relever le défi",
+  "@duelAccept": {
+    "description": "Bouton : accepter un défi en y répondant par une vidéo"
+  },
+  "rakireEmpty": "Aucun duel en cours. Pour en lancer un, touchez « Défier » sur la vidéo d'un créateur.",
+  "rakireReceivedChallenges": "Défis reçus",
+  "@rakireReceivedChallenges": {
+    "description": "Titre de section de l'onglet Rakiré"
+  },
+  "rakireActiveDuels": "Duels en cours",
+  "@rakireActiveDuels": {
+    "description": "Titre de section de l'onglet Rakiré"
+  },
+  "rakireNoOpenDuel": "Aucun duel ouvert au vote pour l'instant.",
+  "duelChallengesYou": "@{username} vous défie",
+  "@duelChallengesYou": {
+    "description": "Carte d'une invitation reçue",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelExpiresIn": "Expire dans {remaining} · voir sa vidéo",
+  "@duelExpiresIn": {
+    "description": "Invitation : {remaining} est un compte à rebours déjà mis en forme (ex. « 03:12:45 »)",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "duelVersus": "@{challenger}  vs  @{opponent}",
+  "@duelVersus": {
+    "description": "Les deux participants d'un duel",
+    "placeholders": {
+      "challenger": {
+        "type": "String"
+      },
+      "opponent": {
+        "type": "String"
+      }
+    }
+  },
+  "duelVoteCount": "{count, plural, =0{Aucun vote} =1{1 vote} other{{count} votes}}",
+  "@duelVoteCount": {
+    "description": "Nombre de votes d'un duel",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duelEndsIn": "fin dans {remaining}",
+  "@duelEndsIn": {
+    "description": "Fin du vote, après le nombre de votes ; {remaining} est un compte à rebours déjà mis en forme",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "duelReport": "Signaler ce duel",
+  "@duelReport": {
+    "description": "Infobulle du bouton de signalement"
+  },
+  "duelUnavailable": "Ce duel n'est plus disponible.",
+  "duelWaitingFor": "En attente de la réponse de @{username}",
+  "@duelWaitingFor": {
+    "description": "Dans la moitié vide de l'écran d'un duel, tant que l'adversaire n'a pas répondu",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelStopVideoOf": "Arrêter la vidéo de @{username}",
+  "@duelStopVideoOf": {
+    "description": "Lu par le lecteur d'écran",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelPlayVideoOf": "Lire la vidéo de @{username}",
+  "@duelPlayVideoOf": {
+    "description": "Lu par le lecteur d'écran",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelBadge": "DUEL RAKIRÉ",
+  "@duelBadge": {
+    "description": "Bandeau en capitales au-dessus du titre d'un duel ; « Rakiré » est un nom propre"
+  },
+  "duelInvitationCountdown": "Invitation : {remaining}",
+  "@duelInvitationCountdown": {
+    "description": "Temps restant pour répondre ; {remaining} est un compte à rebours déjà mis en forme",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "duelVoteEndsIn": "Fin du vote dans {remaining}",
+  "@duelVoteEndsIn": {
+    "description": "{remaining} est un compte à rebours déjà mis en forme (ex. « 03:12:45 »)",
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "duelVoteOver": "Vote terminé",
+  "duelPercent": "{percent} %",
+  "@duelPercent": {
+    "description": "Score d'un participant, en pour cent",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "duelNoVoteYet": "Aucun vote pour l'instant",
+  "@duelNoVoteYet": {
+    "description": "Lu par le lecteur d'écran sur la barre des scores"
+  },
+  "duelScoresSemantics": "@{challenger} {challengerPercent} pour cent, @{opponent} {opponentPercent} pour cent",
+  "@duelScoresSemantics": {
+    "description": "Lu par le lecteur d'écran sur la barre des scores",
+    "placeholders": {
+      "challenger": {
+        "type": "String"
+      },
+      "challengerPercent": {
+        "type": "int"
+      },
+      "opponent": {
+        "type": "String"
+      },
+      "opponentPercent": {
+        "type": "int"
+      }
+    }
+  },
+  "duelWaitingForSentence": "En attente de la réponse de @{username}.",
+  "@duelWaitingForSentence": {
+    "description": "Sous le duel, tant que l'adversaire n'a pas répondu",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelDidNotHappen": "Ce duel n'a pas eu lieu.",
+  "@duelDidNotHappen": {
+    "description": "Neutre à dessein : ni motif, ni nom de groupe"
+  },
+  "duelResultPending": "Le vote est terminé ; résultat dans un instant.",
+  "duelTie": "Égalité : pas de gagnant, c'est aussi ça la rakiré.",
+  "duelWinner": "@{username} l'emporte.",
+  "@duelWinner": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelParticipantCannotVote": "Vous participez à ce duel : le vote revient aux autres.",
+  "duelYouVotedFor": "Vous avez voté pour @{username}.",
+  "@duelYouVotedFor": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "duelVoteFor": "Voter @{username}",
+  "@duelVoteFor": {
+    "description": "Bouton de vote",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "messagingPreviewVideo": "Vidéo partagée",
+  "@messagingPreviewVideo": {
+    "description": "Aperçu d'un message dans la liste des conversations"
+  },
+  "messagingPreviewPhoto": "Photo",
+  "@messagingPreviewPhoto": {
+    "description": "Aperçu d'un message dans la liste des conversations"
+  },
+  "messagingPreviewVoice": "Message vocal",
+  "@messagingPreviewVoice": {
+    "description": "Aperçu d'un message dans la liste des conversations"
+  },
+  "chatUnmute": "Réactiver les alertes",
+  "@chatUnmute": {
+    "description": "Menu de la conversation"
+  },
+  "chatMute": "Mettre en sourdine",
+  "@chatMute": {
+    "description": "Menu de la conversation"
+  },
+  "chatEmpty": "Écrivez votre premier message à @{username}.",
+  "@chatEmpty": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSendPhoto": "Envoyer une photo",
+  "@chatSendPhoto": {
+    "description": "Infobulle du bouton photo"
+  },
+  "chatInputHint": "Message",
+  "@chatInputHint": {
+    "description": "Indication dans le champ de saisie"
+  },
+  "chatSend": "Envoyer",
+  "@chatSend": {
+    "description": "Bouton ou infobulle : envoyer un message ou une vidéo"
+  },
+  "chatCannotWrite": "Vous ne pouvez plus écrire à ce compte.",
+  "@chatCannotWrite": {
+    "description": "Neutre à dessein : ne dit pas pourquoi"
+  },
+  "chatSending": "Envoi…",
+  "@chatSending": {
+    "description": "À la place de l'heure, sous un message en cours d'envoi"
+  },
+  "chatNotSentRetry": "Non envoyé · Réessayer",
+  "@chatNotSentRetry": {
+    "description": "Bouton sous un message dont l'envoi a échoué"
+  },
+  "chatVideoUnavailable": "Vidéo indisponible",
+  "chatReportMessage": "Signaler ce message",
+  "messagingVideoSentTo": "Vidéo envoyée à @{username}.",
+  "@messagingVideoSentTo": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "messagingCannotWriteTo": "Vous ne pouvez pas écrire à @{username}.",
+  "@messagingCannotWriteTo": {
+    "description": "Neutre à dessein : ne dit pas pourquoi",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "messagingVideoSendFailed": "La vidéo n'a pas pu être envoyée. Réessayez.",
+  "messagingSendToTitle": "Envoyer à…",
+  "@messagingSendToTitle": {
+    "description": "Titre de la feuille d'envoi d'une vidéo à un ami"
+  },
+  "messagingSearchAccount": "Rechercher un compte",
+  "@messagingSearchAccount": {
+    "description": "Indication dans le champ de recherche"
+  },
+  "messagingRecentConversations": "Conversations récentes",
+  "@messagingRecentConversations": {
+    "description": "Titre de section"
+  },
+  "messagingNoAccountFound": "Aucun compte trouvé.",
+  "messagingSearchPrompt": "Cherchez la personne à qui envoyer la vidéo.",
+  "inboxTitle": "Alertes",
+  "@inboxTitle": {
+    "description": "Titre de l'onglet : notifications et messages"
+  },
+  "inboxTabNotifications": "Notifications",
+  "@inboxTabNotifications": {
+    "description": "Volet de la boîte de réception"
+  },
+  "inboxTabMessages": "Messages",
+  "@inboxTabMessages": {
+    "description": "Volet de la boîte de réception"
+  },
+  "inboxEmpty": "Aucune conversation. Écrivez à quelqu'un depuis son profil, avec le bouton « Message ».",
+  "reportTitleVideo": "Signaler cette vidéo",
+  "@reportTitleVideo": {
+    "description": "Titre de la feuille de signalement"
+  },
+  "reportTitleComment": "Signaler ce commentaire",
+  "@reportTitleComment": {
+    "description": "Titre de la feuille de signalement"
+  },
+  "reportTitleUser": "Signaler ce compte",
+  "@reportTitleUser": {
+    "description": "Titre de la feuille de signalement"
+  },
+  "reportTitleSound": "Signaler ce son",
+  "@reportTitleSound": {
+    "description": "Titre de la feuille de signalement"
+  },
+  "reportTitleDuel": "Signaler ce duel",
+  "@reportTitleDuel": {
+    "description": "Titre de la feuille de signalement (duel rakiré)"
+  },
+  "reportTitleMessage": "Signaler ce message",
+  "@reportTitleMessage": {
+    "description": "Titre de la feuille de signalement (message privé)"
+  },
+  "reportReasonChildSafety": "Mise en danger d'un enfant",
+  "@reportReasonChildSafety": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonChildSafetyDetail": "Un mineur exploité, mis en danger ou présenté de façon sexuelle.",
+  "reportReasonHarassment": "Harcèlement ou moquerie",
+  "@reportReasonHarassment": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonHarassmentDetail": "Taquinerie hors d'un duel accepté, moqueries ou insultes visant quelqu'un.",
+  "@reportReasonHarassmentDetail": {
+    "description": "« Duel » : duel de rakiré (parenté à plaisanterie) accepté par les deux parties"
+  },
+  "reportReasonHate": "Haine ou discrimination",
+  "@reportReasonHate": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonHateDetail": "Contre une ethnie, une religion, une origine… y compris sous couvert de plaisanterie.",
+  "reportReasonViolence": "Violence ou menaces",
+  "@reportReasonViolence": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonViolenceDetail": "Violence, menaces, incitation à faire du mal.",
+  "reportReasonNudity": "Nudité ou contenu sexuel",
+  "@reportReasonNudity": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonNudityDetail": "Contenu sexuel ou nudité.",
+  "reportReasonScam": "Arnaque",
+  "@reportReasonScam": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonScamDetail": "Faux gains, fausse vente, demande d'argent ou de code Mobile Money.",
+  "reportReasonSpam": "Spam",
+  "@reportReasonSpam": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonSpamDetail": "Publicité répétée, faux compte, contenu copié en masse.",
+  "reportReasonCopyright": "Droits d'auteur",
+  "@reportReasonCopyright": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonCopyrightDetail": "Reprend la musique ou la vidéo de quelqu'un sans son accord.",
+  "reportReasonOther": "Autre chose",
+  "@reportReasonOther": {
+    "description": "Motif de signalement"
+  },
+  "reportReasonOtherDetail": "Précisez ce qui pose problème.",
+  "moderationDecisionNone": "Aucune action",
+  "@moderationDecisionNone": {
+    "description": "Décision de modération (bouton)"
+  },
+  "moderationDecisionNoneEffect": "Le contenu reste en ligne.",
+  "moderationDecisionHide": "Masquer",
+  "@moderationDecisionHide": {
+    "description": "Décision de modération (bouton) : masquer le contenu"
+  },
+  "moderationDecisionHideEffect": "Retiré de la vue de tous, conservé pour recours.",
+  "moderationDecisionRemove": "Retirer",
+  "@moderationDecisionRemove": {
+    "description": "Décision de modération (bouton) : retirer le contenu"
+  },
+  "moderationDecisionRemoveEffect": "Retiré définitivement.",
+  "moderationDecisionSuspend": "Suspendre le compte",
+  "@moderationDecisionSuspend": {
+    "description": "Décision de modération (bouton)"
+  },
+  "moderationDecisionSuspendEffect": "L'auteur ne peut plus se connecter.",
+  "moderationDecisionBan": "Bannir le compte",
+  "@moderationDecisionBan": {
+    "description": "Décision de modération (bouton)"
+  },
+  "moderationDecisionBanEffect": "Exclusion définitive de la plateforme.",
+  "reportThanks": "Merci pour votre signalement",
+  "@reportThanks": {
+    "description": "Titre après envoi du signalement"
+  },
+  "reportThanksDetail": "Un modérateur va examiner ce contenu. La personne concernée ne saura pas que le signalement vient de vous.",
+  "reportBlockHint": "Vous pouvez aussi bloquer ce compte depuis son profil : vous ne verrez plus ses vidéos, et il ne verra plus les vôtres.",
+  "reportClose": "Fermer",
+  "@reportClose": {
+    "description": "Bouton : fermer la feuille de signalement"
+  },
+  "reportQuestion": "Quel est le problème ?",
+  "reportChildSafetyWarning": "Ce signalement est traité en priorité. Si un enfant est en danger immédiat, prévenez aussi les autorités sans attendre.",
+  "reportDetailsLabel": "Précisions (facultatif)",
+  "@reportDetailsLabel": {
+    "description": "Libellé du champ de texte libre"
+  },
+  "reportDetailsHint": "Ce qui aidera le modérateur à comprendre",
+  "@reportDetailsHint": {
+    "description": "Texte indicatif du champ"
+  },
+  "reportAnonymous": "La personne concernée ne saura pas qui l'a signalée.",
+  "reportSend": "Envoyer le signalement",
+  "@reportSend": {
+    "description": "Bouton"
+  },
+  "moderationTitle": "Modération",
+  "@moderationTitle": {
+    "description": "Titre de l'espace des modérateurs"
+  },
+  "moderationTabReports": "Signalements",
+  "@moderationTabReports": {
+    "description": "Onglet"
+  },
+  "moderationTabAlliances": "Alliances",
+  "@moderationTabAlliances": {
+    "description": "Onglet : catalogue des alliances de rakiré"
+  },
+  "moderationQueueEmpty": "Aucun signalement en attente.",
+  "moderationTargetVideo": "Vidéo",
+  "@moderationTargetVideo": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetComment": "Commentaire",
+  "@moderationTargetComment": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetUser": "Compte",
+  "@moderationTargetUser": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetSound": "Son",
+  "@moderationTargetSound": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetMessage": "Message privé",
+  "@moderationTargetMessage": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetDuel": "Duel",
+  "@moderationTargetDuel": {
+    "description": "Type de contenu signalé (duel rakiré)"
+  },
+  "moderationTargetEvent": "Événement",
+  "@moderationTargetEvent": {
+    "description": "Type de contenu signalé"
+  },
+  "moderationTargetLive": "Direct",
+  "@moderationTargetLive": {
+    "description": "Type de contenu signalé (diffusion en direct)"
+  },
+  "moderationReasonUnknown": "Autre",
+  "@moderationReasonUnknown": {
+    "description": "Motif inconnu de l'application"
+  },
+  "moderationDetectedAutomatically": "Détecté automatiquement",
+  "@moderationDetectedAutomatically": {
+    "description": "Signalement créé par l'analyse automatique, pas par une personne"
+  },
+  "moderationReportCount": "{count, plural, one{{count} signalement} other{{count} signalements}}",
+  "@moderationReportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationAiBlock": "IA : à bloquer",
+  "@moderationAiBlock": {
+    "description": "Pastille : avis de l'analyse automatique"
+  },
+  "moderationAiReview": "IA : à revoir",
+  "@moderationAiReview": {
+    "description": "Pastille : avis de l'analyse automatique"
+  },
+  "moderationDecisionSaved": "Décision enregistrée : {decision}.",
+  "@moderationDecisionSaved": {
+    "description": "Message bref après une décision ; decision = libellé de la décision",
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationConfirmTitle": "{decision} ?",
+  "@moderationConfirmTitle": {
+    "description": "Titre de la confirmation ; decision = libellé de la décision (« Masquer », « Bannir le compte »…)",
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationReasonRequiredLabel": "Motif (obligatoire)",
+  "@moderationReasonRequiredLabel": {
+    "description": "Libellé du champ de saisie"
+  },
+  "moderationNoteOptionalLabel": "Note (facultative)",
+  "@moderationNoteOptionalLabel": {
+    "description": "Libellé du champ de saisie"
+  },
+  "moderationReasonHelp": "Conservé avec votre décision, pour un éventuel recours.",
+  "@moderationReasonHelp": {
+    "description": "Aide sous le champ « Motif »"
+  },
+  "moderationReportFallbackTitle": "Signalement",
+  "@moderationReportFallbackTitle": {
+    "description": "Titre de l'écran quand le motif est inconnu"
+  },
+  "moderationChildSafetyBanner": "Mise en danger d'un enfant : à traiter sans attendre. En cas de danger immédiat, prévenez aussi les autorités.",
+  "moderationRakireBanner": "La rakiré se juge avec les codes locaux : une taquinerie dans un duel accepté, entre alliés reconnus, n'est pas du harcèlement. Hors d'un duel, ou visant un groupe non allié, elle est offensante.",
+  "@moderationRakireBanner": {
+    "description": "Rakiré : parenté à plaisanterie, nom propre à garder tel quel"
+  },
+  "moderationAutomaticBanner": "Détecté automatiquement à la publication, sans signalement d'une personne. Un avis de l'analyseur, jamais une décision : une taquinerie rakiré ressemble souvent à du harcèlement pour une machine.",
+  "moderationOldest": "le plus ancien : {quand}",
+  "@moderationOldest": {
+    "description": "quand = durée relative (« il y a 2 h »), fragment en minuscule dans une ligne « · »",
+    "placeholders": {
+      "quand": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationAnalysisBlock": "analyse : à bloquer",
+  "@moderationAnalysisBlock": {
+    "description": "Avis de l'analyse automatique, en minuscule"
+  },
+  "moderationAnalysisReview": "analyse : à revoir",
+  "@moderationAnalysisReview": {
+    "description": "Avis de l'analyse automatique, en minuscule"
+  },
+  "moderationReportDetails": "Précisions du signalement",
+  "@moderationReportDetails": {
+    "description": "Titre de section"
+  },
+  "moderationQuoted": "« {texte} »",
+  "@moderationQuoted": {
+    "description": "Citation du texte saisi par la personne qui signale",
+    "placeholders": {
+      "texte": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationReportedContent": "Contenu signalé",
+  "@moderationReportedContent": {
+    "description": "Titre de section"
+  },
+  "moderationDecisionHeader": "Décision",
+  "@moderationDecisionHeader": {
+    "description": "Titre de section"
+  },
+  "moderationDecisionFootnote": "Une décision clôt tous les signalements de ce contenu. Rien n'est effacé : un contenu masqué ou retiré reste consultable en cas de recours.",
+  "moderationContentDeleted": "Ce contenu a été supprimé depuis le signalement.",
+  "moderationOpenDuel": "Ouvrir le duel",
+  "@moderationOpenDuel": {
+    "description": "Bouton"
+  },
+  "moderationOpenEvent": "Ouvrir l'événement",
+  "@moderationOpenEvent": {
+    "description": "Bouton"
+  },
+  "moderationCurrentStatus": "Statut actuel : {statut}",
+  "@moderationCurrentStatus": {
+    "description": "statut = code technique du serveur (VISIBLE, HIDDEN…), non traduit",
+    "placeholders": {
+      "statut": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationPrivateMessageNotice": "Message privé : seul le message signalé est montré, pas la conversation.",
+  "moderationImageUnavailable": "Image indisponible.",
+  "allianceGroupTypeEthnic": "Ethnie",
+  "@allianceGroupTypeEthnic": {
+    "description": "Type de groupe d'une alliance (code serveur ETHNIE)"
+  },
+  "allianceGroupTypeSurname": "Patronyme",
+  "@allianceGroupTypeSurname": {
+    "description": "Type de groupe d'une alliance (code serveur PATRONYME)"
+  },
+  "allianceGroupTypeLocality": "Localité",
+  "@allianceGroupTypeLocality": {
+    "description": "Type de groupe d'une alliance (code serveur LOCALITE)"
+  },
+  "allianceNew": "Nouvelle alliance",
+  "@allianceNew": {
+    "description": "Bouton et titre de l'écran de saisie"
+  },
+  "allianceSuggestionCount": "{count, plural, one{{count} proposition de la communauté} other{{count} propositions de la communauté}}",
+  "@allianceSuggestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allianceSuggestionHint": "À examiner : retenir ne crée rien.",
+  "allianceCatalogEmpty": "Le catalogue est vide. Les duels ne peuvent pas avoir lieu tant que le comité n'a pas saisi et validé les alliances reconnues.",
+  "allianceActive": "Active",
+  "@allianceActive": {
+    "description": "Pastille : l'alliance est active"
+  },
+  "alliancePending": "En attente",
+  "@alliancePending": {
+    "description": "Pastille : l'alliance attend sa validation"
+  },
+  "allianceValidatedOn": "Validée le {date}",
+  "@allianceValidatedOn": {
+    "description": "date = date et heure déjà formatées",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "allianceSources": "Sources",
+  "@allianceSources": {
+    "description": "Titre de section"
+  },
+  "allianceDescription": "Description",
+  "@allianceDescription": {
+    "description": "Titre de section"
+  },
+  "allianceForbiddenTopics": "Sujets interdits",
+  "@allianceForbiddenTopics": {
+    "description": "Titre de section et libellé de champ"
+  },
+  "allianceNoneGiven": "Aucun indiqué",
+  "@allianceNoneGiven": {
+    "description": "Aucun sujet interdit indiqué"
+  },
+  "allianceActivateTitle": "Activer cette alliance ?",
+  "allianceActivateExplanation": "Elle devient utilisable pour les duels, par tous. Vérifiez les sources et les sujets interdits.",
+  "allianceActivate": "Activer",
+  "@allianceActivate": {
+    "description": "Bouton"
+  },
+  "allianceSuspendTitle": "Suspendre cette alliance ?",
+  "allianceSuspendExplanation": "Effet immédiat : les défis en attente sont annulés, les duels en cours masqués et leur vote fermé. Les participants reçoivent un message neutre, sans motif ni nom de groupe.",
+  "allianceSuspend": "Suspendre",
+  "@allianceSuspend": {
+    "description": "Bouton"
+  },
+  "allianceHistory": "Journal",
+  "@allianceHistory": {
+    "description": "Titre de section : historique des décisions sur l'alliance"
+  },
+  "allianceHistoryCreated": "Créée",
+  "@allianceHistoryCreated": {
+    "description": "Journal : l'alliance a été créée"
+  },
+  "allianceHistoryActivated": "Activée",
+  "@allianceHistoryActivated": {
+    "description": "Journal : l'alliance a été activée"
+  },
+  "allianceHistorySuspended": "Suspendue",
+  "@allianceHistorySuspended": {
+    "description": "Journal : l'alliance a été suspendue"
+  },
+  "allianceHistoryUpdated": "Modifiée",
+  "@allianceHistoryUpdated": {
+    "description": "Journal : l'alliance a été modifiée"
+  },
+  "allianceErrorGroups": "Nommez les deux groupes.",
+  "allianceErrorSources": "Indiquez les sources : sans provenance, une alliance n'est qu'une affirmation.",
+  "allianceGroupType": "Type",
+  "@allianceGroupType": {
+    "description": "Libellé du menu : type du groupe"
+  },
+  "allianceIntro": "Le catalogue qualifie des groupes, jamais des personnes : personne n'y est rattaché. L'alliance sera créée inactive, et ne servira aux duels qu'une fois activée par le comité.",
+  "allianceFirstGroup": "Premier groupe",
+  "@allianceFirstGroup": {
+    "description": "Libellé de champ"
+  },
+  "allianceSecondGroup": "Second groupe",
+  "@allianceSecondGroup": {
+    "description": "Libellé de champ"
+  },
+  "allianceSourcesRequired": "Sources (obligatoire)",
+  "@allianceSourcesRequired": {
+    "description": "Libellé de champ"
+  },
+  "allianceSourcesHint": "Ouvrage, enquête, autorité coutumière consultée…",
+  "@allianceSourcesHint": {
+    "description": "Texte indicatif du champ"
+  },
+  "allianceDescriptionOptional": "Description (facultative)",
+  "@allianceDescriptionOptional": {
+    "description": "Libellé de champ"
+  },
+  "allianceForbiddenTopicsHint": "Ce que l'alliance ne couvre pas, à lire avant de défier",
+  "@allianceForbiddenTopicsHint": {
+    "description": "Texte indicatif du champ"
+  },
+  "allianceCreateInactive": "Créer (inactive)",
+  "@allianceCreateInactive": {
+    "description": "Bouton : l'alliance est créée inactive"
+  },
+  "allianceSuggestions": "Propositions",
+  "@allianceSuggestions": {
+    "description": "Titre de l'écran des propositions de la communauté"
+  },
+  "allianceNoSuggestions": "Aucune proposition en attente.",
+  "allianceSourcesValue": "Sources : {sources}",
+  "@allianceSourcesValue": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "allianceDismiss": "Écarter",
+  "@allianceDismiss": {
+    "description": "Bouton : écarter une proposition"
+  },
+  "allianceKeep": "Retenir",
+  "@allianceKeep": {
+    "description": "Bouton : retenir une proposition"
+  },
+  "allianceSuggestionKept": "Retenue. Saisissez maintenant l'alliance, sources vérifiées.",
+  "allianceSuggestionDismissed": "Proposition écartée.",
+  "eventTitleRequired": "Donnez un titre à votre événement.",
+  "eventTitleTooLong": "Le titre ne peut pas dépasser {max} caractères.",
+  "@eventTitleTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVenueRequired": "Indiquez le lieu.",
+  "eventVenueTooLong": "Le lieu ne peut pas dépasser {max} caractères.",
+  "@eventVenueTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "eventCityRequired": "Choisissez la ville.",
+  "eventStartRequired": "Choisissez la date et l'heure du début.",
+  "eventStartInPast": "Le début doit être dans le futur.",
+  "eventEndBeforeStart": "La fin ne peut pas précéder le début.",
+  "eventTicketRequired": "Ajoutez au moins un tarif.",
+  "eventTooManyTickets": "{count, plural, one{{count} tarif au plus.} other{{count} tarifs au plus.}}",
+  "@eventTooManyTickets": {
+    "description": "Nombre maximal de tarifs d'un événement",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventTicketNameRequired": "Donnez un nom à chaque tarif (Entrée, VIP…).",
+  "eventTicketPriceRequired": "Indiquez le prix de chaque tarif (0 si l'entrée est gratuite).",
+  "eventTicketQuantityRequired": "Indiquez combien de places chaque tarif propose.",
+  "eventDefaultTicketName": "Entrée",
+  "@eventDefaultTicketName": {
+    "description": "Nom proposé pour le premier tarif d'un nouvel événement, modifiable"
+  },
+  "eventCreateTitle": "Nouvel événement",
+  "@eventCreateTitle": {
+    "description": "Titre de l'écran de création"
+  },
+  "eventAddCover": "Ajouter une affiche (facultatif)",
+  "eventFieldTitle": "Titre",
+  "@eventFieldTitle": {
+    "description": "Champ : titre de l'événement"
+  },
+  "eventFieldDescription": "Description (facultatif)",
+  "eventFieldVenue": "Lieu",
+  "@eventFieldVenue": {
+    "description": "Champ : lieu de l'événement"
+  },
+  "eventFieldVenueHint": "Maison du peuple, stade, maquis…",
+  "@eventFieldVenueHint": {
+    "description": "Exemples de lieux, dans le champ vide"
+  },
+  "eventFieldCity": "Ville",
+  "eventFieldStart": "Début",
+  "@eventFieldStart": {
+    "description": "Date et heure de début de l'événement"
+  },
+  "eventFieldEnd": "Fin (facultatif)",
+  "@eventFieldEnd": {
+    "description": "Date et heure de fin de l'événement"
+  },
+  "eventTickets": "Tarifs",
+  "@eventTickets": {
+    "description": "Titre de section : les catégories de billets et leurs prix"
+  },
+  "eventTicketsHint": "Prix en francs CFA ; 0 pour une entrée gratuite.",
+  "eventAddTicket": "Ajouter un tarif",
+  "eventDraftNotice": "L'événement est créé en brouillon : vous seul le voyez, et vous le publiez après avoir relu la fiche.",
+  "eventCreateDraft": "Créer le brouillon",
+  "@eventCreateDraft": {
+    "description": "Bouton final du formulaire de création"
+  },
+  "eventTicketName": "Nom",
+  "@eventTicketName": {
+    "description": "Champ : nom d'un tarif (Entrée, VIP…)"
+  },
+  "eventTicketPrice": "Prix",
+  "@eventTicketPrice": {
+    "description": "Champ : prix d'un tarif"
+  },
+  "eventTicketQuantity": "Places",
+  "@eventTicketQuantity": {
+    "description": "Champ : nombre de places d'un tarif"
+  },
+  "eventRemoveTicket": "Retirer ce tarif",
+  "@eventRemoveTicket": {
+    "description": "Infobulle du bouton qui supprime une ligne de tarif"
+  },
+  "eventPickDate": "Choisir",
+  "@eventPickDate": {
+    "description": "Aucune date choisie encore : invitation à en choisir une"
+  },
+  "eventMine": "Mes événements",
+  "@eventMine": {
+    "description": "Bouton et titre d'écran : les événements que j'organise"
+  },
+  "eventCreate": "Créer",
+  "@eventCreate": {
+    "description": "Bouton flottant : créer un événement"
+  },
+  "eventNoCity": "Aucune ville disponible pour le moment.",
+  "eventNoneInCity": "Aucun événement à venir dans cette ville. Organisez le premier avec « Créer ».",
+  "@eventNoneInCity": {
+    "description": "« Créer » reprend le libellé du bouton eventCreate"
+  },
+  "eventNoneMine": "Vous n'avez encore créé aucun événement.",
+  "eventSoldOut": "Complet",
+  "@eventSoldOut": {
+    "description": "Plus aucune place disponible"
+  },
+  "eventFreeEntry": "Entrée gratuite",
+  "eventFromPrice": "À partir de {prix}",
+  "@eventFromPrice": {
+    "description": "Prix du tarif le moins cher, déjà mis en forme (« 2 000 F CFA »)",
+    "placeholders": {
+      "prix": {
+        "type": "String"
+      }
+    }
+  },
+  "eventStatusDraft": "Brouillon",
+  "@eventStatusDraft": {
+    "description": "Statut d'un événement"
+  },
+  "eventStatusPublished": "Publié",
+  "@eventStatusPublished": {
+    "description": "Statut d'un événement"
+  },
+  "eventStatusCancelled": "Annulé",
+  "@eventStatusCancelled": {
+    "description": "Statut d'un événement"
+  },
+  "eventStatusEnded": "Terminé",
+  "@eventStatusEnded": {
+    "description": "Statut d'un événement"
+  },
+  "eventUnavailable": "Cet événement n'est pas disponible.",
+  "eventShareWhatsApp": "Partager sur WhatsApp",
+  "@eventShareWhatsApp": {
+    "description": "Infobulle du bouton de partage"
+  },
+  "eventShareMessage": "{titre} — {date}, {lieu} ({ville}). À découvrir sur Rakiré.",
+  "@eventShareMessage": {
+    "description": "Message envoyé par WhatsApp ; {date} est déjà mise en forme (« sam. 12 oct. · 20:00 »)",
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "lieu": {
+        "type": "String"
+      },
+      "ville": {
+        "type": "String"
+      }
+    }
+  },
+  "eventEndsAt": "fin : {date}",
+  "@eventEndsAt": {
+    "description": "Fin de l'événement, sous la date de début",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "eventOrganizedBy": "Organisé par @{username}",
+  "@eventOrganizedBy": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "eventTicketsHeading": "Billets",
+  "@eventTicketsHeading": {
+    "description": "Titre de section de la fiche"
+  },
+  "eventSeatsLeft": "{count, plural, one{{count} place restante} other{{count} places restantes}}",
+  "@eventSeatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "eventBuyTicket": "Acheter un billet",
+  "eventSaleSoon": "La vente en ligne ouvrira bientôt, avec le paiement Mobile Money.",
+  "eventCancelled": "Cet événement a été annulé.",
+  "eventVideos": "Vidéos",
+  "@eventVideos": {
+    "description": "Titre de section : les vidéos de promotion"
+  },
+  "eventDraftVisibility": "Ce brouillon n'est visible que de vous. Relisez les tarifs : une fois publié, l'événement est visible de tous et ne se modifie plus.",
+  "eventPublishConfirmTitle": "Publier cet événement ?",
+  "eventPublishConfirmText": "Il sera visible de tous. Les tarifs ne pourront plus changer.",
+  "eventPublish": "Publier",
+  "@eventPublish": {
+    "description": "Bouton : publier un brouillon d'événement"
+  },
+  "eventCancelConfirmTitle": "Annuler cet événement ?",
+  "eventCancelConfirmText": "L'annulation est définitive. Les billets déjà vendus seront remboursés.",
+  "eventCancel": "Annuler l'événement",
+  "@eventCancel": {
+    "description": "Bouton : annuler définitivement un événement"
+  },
+  "searchClear": "Effacer",
+  "@searchClear": {
+    "description": "Infobulle : vider le champ de recherche"
+  },
+  "searchTabAccounts": "Comptes",
+  "@searchTabAccounts": {
+    "description": "Onglet de recherche"
+  },
+  "searchTabSounds": "Sons",
+  "@searchTabSounds": {
+    "description": "Onglet de recherche"
+  },
+  "searchTabHashtags": "Mots-dièse",
+  "@searchTabHashtags": {
+    "description": "Onglet de recherche (hashtags)"
+  },
+  "searchHashtagsElsewhere": "Les mots-dièse sont dans l'onglet voisin.",
+  "searchAccountsTooShort": "Tapez au moins deux lettres d'un nom ou d'un @pseudo.",
+  "searchNoAccounts": "Aucun compte pour « {requete} ».",
+  "@searchNoAccounts": {
+    "placeholders": {
+      "requete": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoSounds": "Aucun son pour l'instant.",
+  "searchTrending": "Tendances",
+  "@searchTrending": {
+    "description": "Titre de la liste des sons tendance"
+  },
+  "searchTrendingFailed": "Les tendances n'ont pas pu être chargées.",
+  "searchSoundsTooShort": "Tapez au moins deux lettres du titre.",
+  "searchNoSoundsFor": "Aucun son dont le titre commence par « {requete} ».",
+  "@searchNoSoundsFor": {
+    "placeholders": {
+      "requete": {
+        "type": "String"
+      }
+    }
+  },
+  "soundUseCount": "{count, plural, one{{nombre} vidéo} other{{nombre} vidéos}}",
+  "@soundUseCount": {
+    "description": "Nombre de vidéos qui reprennent un son ; {nombre} est le compte abrégé (« 1,2k »)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFollowerCount": "{count, plural, one{{nombre} abonné} other{{nombre} abonnés}}",
+  "@searchFollowerCount": {
+    "description": "Nombre d'abonnés d'un compte ; {nombre} est le compte abrégé (« 1,2k »)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "searchFollowed": "Abonné",
+  "@searchFollowed": {
+    "description": "Vous suivez déjà ce compte"
+  },
+  "searchHashtagPrompt": "Tapez un mot-dièse, par exemple #ouaga.",
+  "searchHashtagInvalid": "Un mot-dièse est un seul mot, de deux caractères au moins, sans espace.",
+  "searchSeeVideos": "Voir les vidéos",
+  "soundTitle": "Son",
+  "@soundTitle": {
+    "description": "Titre de l'écran d'un son"
+  },
+  "soundReport": "Signaler ce son",
+  "@soundReport": {
+    "description": "Infobulle du bouton de signalement"
+  },
+  "soundUnavailable": "Ce son n'est plus disponible.",
+  "soundNoVideos": "Aucune vidéo publique ne reprend encore ce son.",
+  "soundPause": "Pause",
+  "@soundPause": {
+    "description": "Bouton : mettre l'extrait audio en pause"
+  },
+  "soundListen": "Écouter",
+  "@soundListen": {
+    "description": "Bouton : écouter l'extrait audio"
+  },
+  "soundListenFailed": "Écoute impossible.",
+  "rankingOrdinal": "{rang, plural, =1{1er} other{{rang}e}}",
+  "@rankingOrdinal": {
+    "description": "Rang abrégé : « 1er », « 2e », « 11e »",
+    "placeholders": {
+      "rang": {
+        "type": "int"
+      }
+    }
+  },
+  "rankingTitle": "Top créateurs",
+  "@rankingTitle": {
+    "description": "Titre de l'écran des classements"
+  },
+  "rankingMyCity": "Ma ville",
+  "@rankingMyCity": {
+    "description": "Choix de portée, quand la ville est inconnue"
+  },
+  "rankingCountry": "Pays",
+  "@rankingCountry": {
+    "description": "Choix de portée du classement"
+  },
+  "rankingWeek": "Semaine",
+  "@rankingWeek": {
+    "description": "Choix de période du classement"
+  },
+  "rankingMonth": "Mois",
+  "@rankingMonth": {
+    "description": "Choix de période du classement"
+  },
+  "rankingNoCity": "Indiquez votre ville dans vos réglages pour voir le classement de votre ville.",
+  "rankingPickCity": "Choisir ma ville",
+  "@rankingPickCity": {
+    "description": "Bouton menant aux réglages"
+  },
+  "rankingEmpty": "Pas encore de classement pour cette période. Il est recalculé chaque heure, à partir des vues, des j'aime et des commentaires.",
+  "rankingWeekOf": "Semaine du {jour}/{mois}",
+  "@rankingWeekOf": {
+    "description": "Début de la période, jour et mois sur deux chiffres",
+    "placeholders": {
+      "jour": {
+        "type": "String"
+      },
+      "mois": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingMonthOf": "Mois de {mois}/{annee}",
+  "@rankingMonthOf": {
+    "description": "Mois sur deux chiffres, année sur quatre",
+    "placeholders": {
+      "mois": {
+        "type": "String"
+      },
+      "annee": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingYouAre": "vous êtes {rang}",
+  "@rankingYouAre": {
+    "description": "Mon rang ; {rang} vient de rankingOrdinal (« 3e »)",
+    "placeholders": {
+      "rang": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingMe": "{name} (vous)",
+  "@rankingMe": {
+    "description": "Ma propre ligne dans le classement",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingPoints": "{score} pts",
+  "@rankingPoints": {
+    "description": "Score abrégé (« 1,2k pts »)",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationEmpty": "Rien de nouveau. Quand quelqu'un s'abonne, aime ou commente vos vidéos, vous le verrez ici.",
+  "fileSizeKilobytes": "{taille} Ko",
+  "@fileSizeKilobytes": {
+    "description": "Taille de fichier en kilo-octets",
+    "placeholders": {
+      "taille": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSizeMegabytes": "{taille} Mo",
+  "@fileSizeMegabytes": {
+    "description": "Taille de fichier en méga-octets",
+    "placeholders": {
+      "taille": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSizeGigabytes": "{taille} Go",
+  "@fileSizeGigabytes": {
+    "description": "Taille de fichier en giga-octets ; {taille} peut porter une décimale (« 1,2 »)",
+    "placeholders": {
+      "taille": {
+        "type": "String"
+      }
+    }
+  },
+  "pushOpen": "Voir",
+  "@pushOpen": {
+    "description": "Bouton du bandeau d'une notification reçue application ouverte"
+  },
+  "commonClose": "Fermer",
+  "walletTitle": "Portefeuille",
+  "walletCoins": "Pièces",
+  "walletCoinCount": "{count, plural, one{{nombre} pièce} other{{nombre} pièces}}",
+  "@walletCoinCount": {
+    "description": "{nombre} est {count} écrit avec ses espaces : « 1 250 »",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCoinsDetail": "Pour offrir des cadeaux aux créateurs. 1 pièce = 1 F CFA.",
+  "walletBuyCoins": "Acheter des pièces",
+  "walletEarnings": "Gains",
+  "walletEarningsDetail": "Reçus des cadeaux de vos vidéos et de vos directs. Retirables dès {minimum}.",
+  "@walletEarningsDetail": {
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdraw": "Retirer mes gains",
+  "walletEmptyHint": "Achetez des pièces pour soutenir les créateurs que vous aimez.",
+  "walletHistory": "Historique",
+  "walletHistoryEmpty": "Aucun mouvement pour l’instant.",
+  "walletPayoutPending": "Retrait de {montant} : {statut}",
+  "@walletPayoutPending": {
+    "placeholders": {
+      "montant": {
+        "type": "String"
+      },
+      "statut": {
+        "type": "String"
+      }
+    }
+  },
+  "walletKindCoinPurchase": "Achat de pièces",
+  "walletKindGiftSent": "Cadeau offert",
+  "walletKindGiftReceived": "Cadeau reçu",
+  "walletKindTicketPurchase": "Achat de billet",
+  "walletKindTicketSale": "Vente de billets",
+  "walletKindPayout": "Retrait",
+  "walletKindRefund": "Remboursement",
+  "walletKindAdjustment": "Ajustement",
+  "walletPayoutRequested": "demandé",
+  "walletPayoutProcessing": "en cours de versement",
+  "walletPayoutPaid": "versé",
+  "walletPayoutReturned": "échoué, somme rendue",
+  "walletNoPackages": "Aucun lot de pièces n’est disponible pour le moment.",
+  "walletBonus": "+{bonus} offertes",
+  "@walletBonus": {
+    "description": "Pièces en plus sur un gros lot",
+    "placeholders": {
+      "bonus": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPayerPhone": "Numéro à débiter",
+  "walletPayerPhoneHelp": "Le numéro Mobile Money qui paiera, au format +226…",
+  "walletChoosePackage": "Choisissez un lot",
+  "walletPay": "Payer {montant}",
+  "@walletPay": {
+    "placeholders": {
+      "montant": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWaitingValidation": "Validez le paiement sur votre téléphone",
+  "walletWaitingDetail": "Vos pièces arrivent dès que l’opérateur confirme. Vous pouvez fermer cette fenêtre : l’achat continue.",
+  "walletPurchaseSuccess": "Pièces créditées !",
+  "walletPurchaseFailed": "Le paiement n’a pas abouti",
+  "walletPurchaseFailedDetail": "Rien n’a été débité par Rakiré. Vérifiez votre solde Mobile Money, puis réessayez.",
+  "walletWithdrawMinimum": "Le retrait minimum est de {minimum}.",
+  "@walletWithdrawMinimum": {
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPhoneInvalid": "Indiquez un numéro complet, au format +226…",
+  "walletWithdrawConfirmTitle": "Confirmer le retrait ?",
+  "walletWithdrawConfirm": "{montant} seront envoyés sur {operateur} au {telephone}. Vérifiez bien le numéro : un versement parti ne se rattrape pas.",
+  "@walletWithdrawConfirm": {
+    "placeholders": {
+      "montant": {
+        "type": "String"
+      },
+      "operateur": {
+        "type": "String"
+      },
+      "telephone": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdrawSent": "Retrait demandé : vous serez averti du versement.",
+  "walletWithdrawForbidden": "Le retrait est réservé aux comptes majeurs, en règle.",
+  "walletWithdrawAvailable": "Disponible : {montant}",
+  "@walletWithdrawAvailable": {
+    "placeholders": {
+      "montant": {
+        "type": "String"
+      }
+    }
+  },
+  "walletAmount": "Montant",
+  "walletPayoutPhone": "Numéro qui recevra l’argent",
+  "walletPayoutPhoneHelp": "Un numéro Mobile Money à votre nom, au format +226…",
+  "profileWallet": "Portefeuille",
+  "@profileWallet": {
+    "description": "Bouton du profil"
+  },
+  "giftTitle": "Offrir un cadeau à @{username}",
+  "@giftTitle": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "giftReconcileTitle": "Se réconcilier avec @{username}",
+  "@giftReconcileTitle": {
+    "description": "Après un duel rakiré, les participants s'offrent un cadeau de réconciliation",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "giftBalance": "Votre solde : {solde}",
+  "@giftBalance": {
+    "description": "{solde} vaut « 250 pièces »",
+    "placeholders": {
+      "solde": {
+        "type": "String"
+      }
+    }
+  },
+  "giftTopUp": "Recharger",
+  "@giftTopUp": {
+    "description": "Bouton : acheter des pièces"
+  },
+  "giftCatalogEmpty": "Aucun cadeau n'est disponible pour le moment.",
+  "giftChoose": "Choisissez un cadeau",
+  "giftSend": "Offrir {cadeau} · {prix}",
+  "@giftSend": {
+    "description": "{prix} vaut « 250 pièces »",
+    "placeholders": {
+      "cadeau": {
+        "type": "String"
+      },
+      "prix": {
+        "type": "String"
+      }
+    }
+  },
+  "giftAction": "Cadeau",
+  "@giftAction": {
+    "description": "Bouton sous une vidéo"
+  },
+  "giftActionHint": "Offrir un cadeau à @{username}",
+  "@giftActionHint": {
+    "description": "Lu par le lecteur d'écran",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "giftReconcile": "Offrir un cadeau de réconciliation à @{username}",
+  "@giftReconcile": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "giftSent": "Cadeau offert à @{username} !",
+  "@giftSent": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "giftNameHeart": "Cœur",
+  "giftNameBissap": "Bissap",
+  "@giftNameBissap": {
+    "description": "Boisson d'hibiscus"
+  },
+  "giftNameZoomKoom": "Zoom-koom",
+  "@giftNameZoomKoom": {
+    "description": "Boisson de mil au gingembre ; nom mooré, garder tel quel"
+  },
+  "giftNameRizGras": "Riz gras",
+  "@giftNameRizGras": {
+    "description": "Plat de fête"
+  },
+  "giftNameBalafon": "Balafon",
+  "@giftNameBalafon": {
+    "description": "Instrument de musique"
+  },
+  "giftNameDjembe": "Djembé",
+  "@giftNameDjembe": {
+    "description": "Tambour"
+  },
+  "giftNameFasoDanFani": "Faso Dan Fani",
+  "@giftNameFasoDanFani": {
+    "description": "Pagne tissé du Burkina ; nom propre, garder tel quel"
+  },
+  "giftNameEtalon": "Étalon d'or",
+  "@giftNameEtalon": {
+    "description": "L'étalon, emblème du Burkina"
+  },
+  "giftNameKola": "Noix de kola",
+  "@giftNameKola": {
+    "description": "Se partage pour se réconcilier"
+  },
+  "giftNameHandshake": "Main tendue",
+  "errorAgeRestricted": "Cette action est réservée aux personnes de 18 ans ou plus.",
+  "@errorAgeRestricted": {
+    "description": "Code serveur AGE_RESTRICTED"
+  },
+  "liveBadge": "EN DIRECT",
+  "@liveBadge": {
+    "description": "Pastille rouge sur un direct"
+  },
+  "liveViewers": "{count, plural, one{{count} spectateur} other{{count} spectateurs}}",
+  "@liveViewers": {
+    "description": "Lu par le lecteur d'écran",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "liveViewersShort": "{nombre} 👁",
+  "@liveViewersShort": {
+    "description": "Nombre de spectateurs abrégé, « 1,2k 👁 »",
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "liveChatHint": "Écrire un message…",
+  "liveGiftFrom": "@{username} a offert {cadeau}",
+  "@liveGiftFrom": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "cadeau": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWaitingForVideo": "En attente de l'image…",
+  "liveEnded": "Ce direct est terminé.",
+  "liveEndedHost": "Votre direct est terminé. Merci !",
+  "livesTitle": "Directs",
+  "livesEmpty": "Aucun direct en ce moment. Revenez plus tard !",
+  "liveGoLive": "Passer en direct",
+  "liveTitle": "Titre du direct",
+  "liveTitleHint": "Ex. Musique et questions du public",
+  "liveStart": "Démarrer le direct",
+  "liveEnd": "Terminer",
+  "liveEndConfirm": "Terminer le direct ?",
+  "liveSwitchCamera": "Changer de caméra",
+  "liveReconnecting": "Connexion perdue, reconnexion…",
+  "liveConnectionLost": "La connexion n'a pas pu être rétablie. Le direct est terminé.",
+  "liveCameraUnavailable": "La caméra n'est pas disponible. Vérifiez les autorisations de l'application.",
+  "liveNotAllowed": "Votre compte n'est pas encore autorisé à diffuser en direct.",
+  "liveBan": "Bannir",
+  "liveBanConfirm": "Bannir @{username} du chat ?",
+  "@liveBanConfirm": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "liveBanDetail": "Ses messages disparaissent de votre direct et il ne pourra plus écrire.",
+  "liveDataNotice": "Un direct consomme environ 7 Mo par minute : préférez le Wi-Fi.",
+  "liveDataNoticeViewer": "Regarder un direct consomme environ 7 Mo par minute.",
+  "reportTitleLive": "Signaler ce direct",
+  "feedLives": "Directs",
+  "@feedLives": {
+    "description": "Bouton en haut du fil"
+  }
+}

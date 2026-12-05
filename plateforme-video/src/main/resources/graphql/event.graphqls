@@ -1,0 +1,82 @@
+enum EventStatus { DRAFT PUBLISHED CANCELLED ENDED }
+enum TicketStatus { VALID USED REFUNDED CANCELLED }
+
+type Event {
+    id: ID!
+    organizer: User!
+    title: String!
+    description: String
+    venue: String!
+    city: City!
+    coverUrl: String
+    startsAt: DateTime!
+    endsAt: DateTime
+    status: EventStatus!
+    ticketTypes: [TicketType!]!
+    "Vidéos qui font la promotion de l'événement"
+    videos(first: Int = 20, after: String): VideoPage!
+}
+
+type TicketType {
+    id: ID!
+    name: String!
+    priceXof: Long!
+    remaining: Int!
+}
+
+type Ticket {
+    id: ID!
+    event: Event!
+    ticketType: TicketType!
+    "Contenu du QR code, visible uniquement par l'acheteur"
+    code: String!
+    status: TicketStatus!
+    createdAt: DateTime!
+    usedAt: DateTime
+}
+
+type EventPage {
+    items: [Event!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+input TicketTypeInput {
+    name: String!
+    priceXof: Long!
+    quantity: Int!
+}
+
+input CreateEventInput {
+    title: String!
+    description: String
+    venue: String!
+    cityId: ID!
+    startsAt: DateTime!
+    endsAt: DateTime
+    coverKey: String
+    ticketTypes: [TicketTypeInput!]!
+}
+
+extend type Query {
+    "Public. Événements à venir d'une ville."
+    events(cityId: ID!, first: Int = 20, after: String): EventPage!
+    "Public, sauf un brouillon : visible de son seul organisateur."
+    event(id: ID!): Event
+    "Mes événements, brouillons compris, le plus récent d'abord."
+    myEvents(first: Int = 20, after: String): EventPage!
+    myTickets: [Ticket!]!
+}
+
+extend type Mutation {
+    createEvent(input: CreateEventInput!): Event!
+    publishEvent(id: ID!): Event!
+    "Annule l'événement et déclenche le remboursement des billets."
+    cancelEvent(id: ID!): Event!
+    "Lance un paiement Mobile Money ; les billets sont émis à la confirmation."
+    buyTickets(ticketTypeId: ID!, quantity: Int!, provider: MobileMoneyProvider!, payerPhone: String!): Payment!
+    "Réservé à l'organisateur : scan du QR code à l'entrée."
+    validateTicket(code: String!): Ticket!
+    "Clé à passer dans CreateEventInput.coverKey."
+    requestEventCoverUpload(contentType: String!, sizeBytes: Long): UploadTicket!
+}

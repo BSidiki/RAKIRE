@@ -1,0 +1,125 @@
+name: rakire
+description: "Rakire - videos courtes du Burkina Faso"
+#essai.direct, numéro +226 70 99 90 01
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^3.3.2
+  graphql_flutter: ^5.3.0
+  flutter_secure_storage: ^10.3.4
+  video_player: ^2.10.1
+  connectivity_plus: ^7.3.1
+  intl: ^0.20.2
+  image_picker: ^1.2.1
+  video_compress: ^3.1.4
+  share_plus: ^12.0.2
+  flutter_svg: ^2.2.3
+  url_launcher: ^6.3.2
+  path_provider: ^2.1.5
+  firebase_core: ^4.15.0
+  firebase_messaging: ^16.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+  generate: true
+
+  # Seuls les SVG partent dans l'application. Les PNG d'icone (branding/) ne servent qu'a
+  # generer l'icone au build : les embarquer ajouterait du poids a chaque installation.
+  assets:
+    - assets/brand/rakire-logo.svg
+    - assets/brand/rakire-logo-sombre.svg
+    - assets/brand/rakire-logo-horizontal-sombre.svg
+    - assets/brand/rakire-symbole.svg
+    - assets/fonts/OFL-Baloo2.txt
+    - assets/fonts/OFL-Poppins.txt
+    - assets/fonts/OFL-NotoSans.txt
+
+  # Polices embarquees plutot que telechargees au lancement (google_fonts) : sur un forfait
+  # paye au megaoctet, chaque premiere ouverture couterait sinon des octets. Reduites a
+  # l'alphabet latin (outil : fontTools) : 340 Ko au lieu de 1,3 Mo.
+  fonts:
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Baloo2-ExtraBold.ttf
+          weight: 800
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+    # Secours pour le mooré et le dioula : les seules lettres absentes de Baloo 2 et Poppins
+    # (ɛ ɔ ɲ ŋ ʋ ɩ, majuscules, tons), extraites de Noto Sans. 11 Ko par graisse.
+    - family: RakireLangues
+      fonts:
+        - asset: assets/fonts/RakireLangues-Regular.ttf
+        - asset: assets/fonts/RakireLangues-Bold.ttf
+          weight: 700
+
+# Icone de l'application, d'apres le guide du logo (branding/GUIDE-LOGO.md).
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: branding/rakire-icone-1024.png
+  adaptive_icon_background: "#1F2A5C"
+  adaptive_icon_foreground: branding/rakire-icone-premier-plan-1024.png
+  # Pas de marge ajoutee : le premier plan du guide contient deja sa zone de securite (les
+  # bulles occupent 49 % du cadre, sous les 61 % garantis par Android). La marge par defaut
+  # de 16 % les reduirait a un tiers de l'icone.
+  adaptive_icon_foreground_inset: 0
+  remove_alpha_ios: true
+  min_sdk_android: 23

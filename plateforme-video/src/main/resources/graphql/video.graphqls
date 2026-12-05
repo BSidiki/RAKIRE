@@ -1,0 +1,153 @@
+enum VideoStatus { UPLOADING PROCESSING PUBLISHED REJECTED REMOVED }
+enum VideoVisibility { PUBLIC FOLLOWERS PRIVATE }
+enum VideoQuality { Q240 Q480 Q720 }
+enum RemixType { DUET STITCH RAKIRE_REPLY }
+enum SubtitleSource { AUTO CREATOR }
+
+"Motif d'un refus technique par le traitement vidéo."
+enum VideoRejectionReason { TOO_LONG NO_VIDEO_STREAM UNREADABLE PROCESSING_FAILED }
+
+type Video {
+    id: ID!
+    author: User!
+    caption: String
+    language: String
+    durationMs: Int
+    status: VideoStatus!
+    visibility: VideoVisibility!
+    """
+    Pourquoi le traitement a refusé la vidéo. Visible par son auteur seul ; null pour les
+    autres, et pour une vidéo masquée par la modération.
+    """
+    rejectionReason: VideoRejectionReason
+    thumbnailUrl: String
+    "Playlist HLS maître (le lecteur choisit la qualité selon le réseau)"
+    playbackUrl: String
+    renditions: [VideoRendition!]!
+    subtitles: [Subtitle!]!
+    sound: Sound
+    soundStartMs: Int!
+    parentVideo: Video
+    remix: RemixType
+    "Duel rakiré auquel cette vidéo participe, s'il y en a un"
+    rakireDuel: RakireDuel
+    event: Event
+    city: City
+    hashtags: [String!]!
+    viewCount: Long!
+    likeCount: Int!
+    commentCount: Int!
+    shareCount: Int!
+    likedByMe: Boolean!
+    createdAt: DateTime!
+    publishedAt: DateTime
+    comments(first: Int = 20, after: String): CommentPage!
+}
+
+type VideoRendition {
+    quality: VideoQuality!
+    url: String!
+    bitrateKbps: Int!
+    sizeBytes: Long
+}
+
+type Subtitle {
+    "fr, mos (mooré), dyu (dioula)..."
+    language: String!
+    url: String!
+    source: SubtitleSource!
+}
+
+type Comment {
+    id: ID!
+    videoId: ID!
+    author: User!
+    content: String!
+    likeCount: Int!
+    parentId: ID
+    replies(first: Int = 10, after: String): CommentPage!
+    createdAt: DateTime!
+}
+
+type VideoPage {
+    items: [Video!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+type CommentPage {
+    items: [Comment!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+input CreateVideoInput {
+    "Clé renvoyée par requestVideoUpload, après l'envoi du fichier"
+    objectKey: String!
+    caption: String
+    visibility: VideoVisibility = PUBLIC
+    language: String
+    soundId: ID
+    soundStartMs: Int = 0
+    parentVideoId: ID
+    remix: RemixType
+    eventId: ID
+    hashtags: [String!]
+}
+
+input UpdateVideoInput {
+    caption: String
+    visibility: VideoVisibility
+    hashtags: [String!]
+}
+
+"Visionnage envoyé par lots, y compris ceux faits hors-ligne et synchronisés plus tard."
+input ViewEventInput {
+    videoId: ID!
+    watchMs: Int!
+    completed: Boolean!
+    offline: Boolean = false
+    watchedAt: DateTime!
+}
+
+extend type Query {
+    "Public (personnalisé si connecté). Fil « Pour toi »."
+    forYouFeed(first: Int = 10, after: String): VideoPage!
+    followingFeed(first: Int = 10, after: String): VideoPage!
+    "Public."
+    video(id: ID!): Video
+    "Public."
+    videosByHashtag(tag: String!, first: Int = 20, after: String): VideoPage!
+    """
+    Lot de vidéos à précharger en Wi-Fi pour le mode hors-ligne,
+    dans la qualité adaptée au mode économie de data.
+    """
+    offlineBundle(maxSizeBytes: Long!): [Video!]!
+    """
+    Public, sous réserve de pouvoir lire la vidéo commentée. Sert à charger les réponses
+    d'un commentaire sans relire toute la page qui le contient.
+    """
+    comment(id: ID!): Comment
+}
+
+extend type Mutation {
+    requestVideoUpload(contentType: String!, sizeBytes: Long!): UploadTicket!
+    "Crée la vidéo en statut PROCESSING ; elle passe PUBLISHED après transcodage et modération."
+    createVideo(input: CreateVideoInput!): Video!
+    updateVideo(id: ID!, input: UpdateVideoInput!): Video!
+    deleteVideo(id: ID!): Boolean!
+    likeVideo(id: ID!): Video!
+    unlikeVideo(id: ID!): Video!
+    "Compte un partage (vers WhatsApp, etc.) et renvoie le lien public."
+    shareVideo(id: ID!): String!
+    addComment(videoId: ID!, content: String!, parentId: ID): Comment!
+    deleteComment(id: ID!): Boolean!
+    likeComment(id: ID!): Comment!
+    "Public (visiteurs anonymes acceptés)."
+    recordViews(events: [ViewEventInput!]!): Boolean!
+}
+
+extend type Subscription {
+    "Suivi du traitement d'une de mes vidéos (transcodage, modération)."
+    videoStatusChanged(videoId: ID!): Video!
+}

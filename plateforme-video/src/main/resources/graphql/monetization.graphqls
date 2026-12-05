@@ -1,0 +1,108 @@
+enum GiftCategory { STANDARD RAKIRE }
+enum PaymentPurpose { COINS TICKET }
+enum PaymentStatus { PENDING SUCCESS FAILED CANCELLED }
+enum PayoutStatus { REQUESTED PROCESSING PAID FAILED REJECTED }
+enum LedgerKind {
+    COIN_PURCHASE GIFT_SENT GIFT_RECEIVED TICKET_PURCHASE TICKET_SALE PAYOUT REFUND ADJUSTMENT
+}
+enum MobileMoneyProvider { ORANGE_MONEY MOOV_MONEY }
+
+type Wallet {
+    coinBalance: Long!
+    "Gains retirables par le créateur"
+    earningsXof: Long!
+}
+
+type CoinPackage {
+    id: ID!
+    coins: Int!
+    priceXof: Long!
+}
+
+type Gift {
+    id: ID!
+    name: String!
+    "Nom court de l'icône (« kola ») : l'application embarque les siennes, sans rien télécharger."
+    code: String!
+    iconUrl: String!
+    category: GiftCategory!
+    coinCost: Int!
+}
+
+type GiftSend {
+    id: ID!
+    sender: User!
+    receiver: User!
+    gift: Gift!
+    quantity: Int!
+    createdAt: DateTime!
+}
+
+type Payment {
+    id: ID!
+    purpose: PaymentPurpose!
+    amountXof: Long!
+    provider: MobileMoneyProvider!
+    status: PaymentStatus!
+    "Consigne à afficher, ex. « Validez le paiement sur votre téléphone »"
+    instructions: String
+    createdAt: DateTime!
+    confirmedAt: DateTime
+}
+
+type Payout {
+    id: ID!
+    amountXof: Long!
+    provider: MobileMoneyProvider!
+    status: PayoutStatus!
+    createdAt: DateTime!
+    processedAt: DateTime
+}
+
+type LedgerEntry {
+    id: ID!
+    kind: LedgerKind!
+    coinsDelta: Long!
+    xofDelta: Long!
+    createdAt: DateTime!
+}
+
+type LedgerPage {
+    items: [LedgerEntry!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+input SendGiftInput {
+    receiverId: ID!
+    giftId: ID!
+    quantity: Int = 1
+    "Contexte de l'envoi : une vidéo, un live ou un duel"
+    videoId: ID
+    liveId: ID
+    duelId: ID
+}
+
+extend type Query {
+    "Public."
+    coinPackages: [CoinPackage!]!
+    "Public."
+    gifts(category: GiftCategory): [Gift!]!
+    myTransactions(first: Int = 20, after: String): LedgerPage!
+    payment(id: ID!): Payment
+    myPayouts: [Payout!]!
+}
+
+extend type Mutation {
+    "Lance un paiement Mobile Money ; les pièces sont créditées à la confirmation de l'opérateur."
+    buyCoins(packageId: ID!, provider: MobileMoneyProvider!, payerPhone: String!): Payment!
+    "Erreur INSUFFICIENT_COINS si le solde ne suffit pas."
+    sendGift(input: SendGiftInput!): GiftSend!
+    "Réservé aux créateurs majeurs ; montant minimum défini côté serveur."
+    requestPayout(amountXof: Long!, provider: MobileMoneyProvider!, phone: String!): Payout!
+}
+
+extend type Subscription {
+    "Suivi d'un paiement en attente de confirmation."
+    paymentStatusChanged(paymentId: ID!): Payment!
+}

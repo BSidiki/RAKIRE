@@ -1,0 +1,24 @@
+enum RankingScope { CITY COUNTRY }
+enum RankingPeriod { WEEK MONTH }
+
+type LeaderboardEntry {
+    rank: Int!
+    user: User!
+    score: Long!
+}
+
+type Leaderboard {
+    scope: RankingScope!
+    period: RankingPeriod!
+    periodStart: Date!
+    city: City
+    countryCode: String!
+    entries: [LeaderboardEntry!]!
+}
+
+extend type Query {
+    "Public. Ex. « Top de Ouaga cette semaine ». Sans periodStart : période en cours."
+    cityLeaderboard(cityId: ID!, period: RankingPeriod = WEEK, periodStart: Date, first: Int = 50): Leaderboard!
+    "Public."
+    countryLeaderboard(countryCode: String!, period: RankingPeriod = WEEK, periodStart: Date, first: Int = 50): Leaderboard!
+}

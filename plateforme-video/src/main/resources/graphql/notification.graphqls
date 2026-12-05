@@ -1,0 +1,43 @@
+enum NotificationType {
+    NEW_FOLLOWER LIKE COMMENT REPLY MENTION GIFT LIVE_STARTED
+    DUEL_INVITE DUEL_ACCEPTED DUEL_RESULT MESSAGE EVENT RANKING SYSTEM
+    DUEL_WITHDRAWN ROOM_INVITE ROOM_ACCEPTED ROOM_WITHDRAWN
+}
+enum DevicePlatform { ANDROID IOS WEB }
+
+type Notification {
+    id: ID!
+    type: NotificationType!
+    actor: User
+    targetType: TargetType
+    targetId: ID
+    "Texte prêt à afficher, rédigé dans la langue de l'utilisateur"
+    text: String!
+    imageUrl: String
+    read: Boolean!
+    createdAt: DateTime!
+}
+
+type NotificationPage {
+    items: [Notification!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+type NotificationPreference {
+    type: NotificationType!
+    push: Boolean!
+    inApp: Boolean!
+}
+
+extend type Query {
+    notifications(first: Int = 20, after: String): NotificationPage!
+}
+
+extend type Mutation {
+    "Renvoie le nombre de notifications marquées comme lues."
+    markAllNotificationsRead: Int!
+    registerDevice(token: String!, platform: DevicePlatform!): Boolean!
+    unregisterDevice(token: String!): Boolean!
+    updateNotificationPreference(type: NotificationType!, push: Boolean!, inApp: Boolean!): NotificationPreference!
+}

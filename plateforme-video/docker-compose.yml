@@ -1,0 +1,108 @@
+# Dépendances locales de développement.
+#   docker compose up -d
+#
+# Identifiants volontairement factices : ils ne servent qu'ici et ne donnent accès
+# à rien d'autre. Les vraies clés R2 n'apparaissent jamais dans un fichier versionné.
+services:
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: rakire-postgres
+    environment:
+      POSTGRES_DB: rakire_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Compteurs de débit partagés, diffusion des notifications, classement du fil.
+  # Sans persistance : tout ce qu'on y met est reconstructible, et une perte de cache
+  # ne doit jamais faire perdre de données. La base reste la seule source de vérité.
+  redis:
+    image: redis:7.4-alpine
+    container_name: rakire-redis
+    command: redis-server --save "" --appendonly no --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Émulateur S3. Un seul conteneur, un seul port : l'API S3 sur 8333.
+  # Le fichier d'identités est indispensable — sans lui, SeaweedFS accepte les
+  # requêtes sans vérifier les signatures, et les URL présignées ne prouveraient rien.
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.97
+    container_name: rakire-s3
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -ip=seaweedfs
+    ports:
+      - "8333:8333"
+    volumes:
+      - seaweedfs-data:/data
+      - ./docker/seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      # /healthz et non / : la racine de l'API S3 repond 403 sans signature, et wget
+      # traite un 403 comme une erreur — le conteneur serait declare malade a tort.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8333/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Crée les deux buckets puis s'arrête. Relancer `docker compose up` est sans effet :
+  # la création est idempotente.
+  buckets:
+    image: amazon/aws-cli:2.32.9
+    container_name: rakire-buckets
+    depends_on:
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: rakire-local
+      AWS_SECRET_ACCESS_KEY: rakire-local-secret
+      AWS_DEFAULT_REGION: auto
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "aws --endpoint-url http://seaweedfs:8333 s3 mb s3://rakire-uploads || true;
+       aws --endpoint-url http://seaweedfs:8333 s3 mb s3://rakire-media || true;
+       aws --endpoint-url http://seaweedfs:8333 s3 mb s3://rakire-media-private || true;
+       echo 'Buckets prets : rakire-uploads et rakire-media-private (prives), rakire-media (public)'"
+
+  # Serveur de diffusion des directs (R33) : reçoit le flux RTMP de l'hôte, le sert en
+  # HLS. Il demande au serveur Rakiré, qui tourne sur la machine hôte, si la clé est bonne.
+  # Variante -ffmpeg : elle contient wget, dont se servent les crochets de début et de fin.
+  mediamtx:
+    image: bluenviron/mediamtx:1.21.1-ffmpeg
+    container_name: rakire-live
+    ports:
+      - "1935:1935"   # RTMP, poussée depuis le téléphone
+      - "8888:8888"   # HLS, lecture
+    volumes:
+      - ./docker/mediamtx.yml:/mediamtx.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Serveur de conférence des salons rakiré : deux hôtes et un modérateur en temps réel,
+  # des spectateurs qui reçoivent. Configuration et clé factice : docker/livekit.yaml.
+  livekit:
+    image: livekit/livekit-server:v1.13.7
+    container_name: rakire-salons
+    command: --config /etc/livekit.yaml
+    ports:
+      - "7880:7880"                 # signalisation (WebSocket)
+      - "7881:7881"                 # média en TCP (téléphones en USB)
+      - "50000-50060:50000-50060/udp"
+    volumes:
+      - ./docker/livekit.yaml:/etc/livekit.yaml:ro
+
+volumes:
+  postgres-data:
+  seaweedfs-data:

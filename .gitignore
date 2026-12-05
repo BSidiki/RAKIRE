@@ -1,0 +1,32 @@
+# Dependances et fichiers generes
+node_modules/
+target/
+build/
+dist/
+out/
+.gradle/
+.dart_tool/
+.expo/
+*.log
+*.class
+
+# Environnements de developpement
+.idea/
+.vscode/
+*.iml
+
+# Secrets : ne jamais versionner
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+google-services.json
+GoogleService-Info.plist
+local.properties
+
+.claude/settings.local.json
+.flutter-plugins-dependencies

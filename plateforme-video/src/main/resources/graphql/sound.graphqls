@@ -1,0 +1,33 @@
+enum SoundSource { ORIGINAL PARTNER_ARTIST LICENSED }
+
+"Son réutilisable, extrait automatiquement des vidéos ou fourni par un artiste partenaire."
+type Sound {
+    id: ID!
+    title: String!
+    artistName: String
+    owner: User
+    audioUrl: String!
+    durationMs: Int!
+    source: SoundSource!
+    useCount: Int!
+    videos(first: Int = 20, after: String): VideoPage!
+}
+
+type SoundPage {
+    items: [Sound!]!
+    nextCursor: String
+    hasMore: Boolean!
+}
+
+extend type Query {
+    "Public."
+    trendingSounds(first: Int = 20, after: String): SoundPage!
+    "Public."
+    sound(id: ID!): Sound
+    searchSounds(query: String!, first: Int = 20, after: String): SoundPage!
+}
+
+extend type Mutation {
+    "Le propriétaire d'un son original peut le renommer."
+    renameSound(id: ID!, title: String!): Sound!
+}

@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!--
+        Le serveur de developpement est en http:// sur le reseau local, et Android bloque
+        le trafic en clair depuis Android 9.
+
+        Cet assouplissement vit dans le manifeste de DEBUG et nulle part ailleurs : en
+        release, les jetons de session circuleraient en clair sur le reseau, lisibles par
+        n'importe qui sur le meme Wi-Fi. La production passe par HTTPS.
+    -->
+    <application
+        android:usesCleartextTraffic="true"
+        tools:targetApi="28"
+        tools:ignore="UnusedAttribute" />
+</manifest>
